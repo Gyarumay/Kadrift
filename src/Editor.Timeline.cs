@@ -40,7 +40,7 @@ partial class Editor{
   double best=7/scale,result=time,edge=0;
   Action<double> check=v=>{if(Math.Abs(time-v)<best){best=Math.Abs(time-v);result=v;}};
   for(int i=0;i<p.clips.Count;i++){check(edge);edge+=p.Span(i);}
-  foreach(var t in p.marks)check(t);
+  foreach(var t in p.marks)check(t);if(p.bpm>0)check(Beat(time,p.bpm));
   foreach(var l in p.layers)if(l!=except){check(l.start);check(l.End());}
   if(except!=null){check(pos);check(p.Total());}
   return result;
@@ -88,7 +88,7 @@ partial class Editor{
   }
   if(loaded==null)return;
   Silence();srcMode=src;running=true;B(src?"SrcPlay":"Play").Content="\uE769";
-  if(src&&srcTime>=assets[loaded].duration-Step)Load(current,0);
+  if(src&&srcTime>=SourceLimit()-Step)Load(current,0);
   Decode(true);
 
  }
@@ -101,7 +101,7 @@ partial class Editor{
  void Tick(){
   PollSound();
   if(!running||!watch.IsRunning||loaded==null)return;
-  double t=anchorTime+watch.Elapsed.TotalSeconds;if(srcMode&&t>=assets[loaded].duration){srcTime=assets[loaded].duration;Stop();Clock();return;}
+  double t=anchorTime+watch.Elapsed.TotalSeconds;if(srcMode&&t>=SourceLimit()){srcTime=SourceLimit();Stop();Clock();return;}
 
   srcTime=t;
   if(!srcMode){pos=Start(p.sel)+Math.Max(0,t-current.start);if(reviewEnd>=0&&pos>=reviewEnd){Stop();Clock();return;}if(t>=current.end-p.Overlap(p.sel+1)-Step*.34){Advance();return;}}
@@ -125,7 +125,7 @@ partial class Editor{
  void Mark(bool left){
   if(loaded==null)return;Stop();
   if(!srcMode||p.clips.Contains(current)){current=current.Clone();srcMode=true;}
-  if(left){current.start=srcTime;if(current.end<=srcTime)current.end=assets[loaded].duration;}
+  if(left){current.start=srcTime;if(current.end<=srcTime)current.end=SourceLimit();}
   else if(srcTime>current.start)current.end=srcTime;
   Refresh();Info("Enter добавит диапазон в конец монтажа. Для подрезки клипа потяните за его край.");
  }
@@ -162,12 +162,12 @@ partial class Editor{
  static void Label(Canvas can,string str,double x,double y,string color,double width){
   Put(can,new TextBlock{Text=str,Foreground=Ink(color),FontSize=11,Width=Math.Max(0,width),TextTrimming=TextTrimming.CharacterEllipsis,IsHitTestVisible=false},x,y);
  }
- void Peaks(Asset a,double start,double x,double y,double width,double height){
+ void Peaks(Asset a,double start,double x,double y,double width,double height,double speed=1){
   if(a.wave==null||a.wave.Length==0)return;
   var geo=new StreamGeometry();double spacing=Math.Max(2,width/3500);
   using(var ctx=geo.Open()){
    for(double u=1;u<width-1;u+=spacing){
-    int index=(int)((start+u/scale)*400)%a.wave.Length,peak=0;
+    int index=(int)((start+u/scale)*speed*400)%a.wave.Length,peak=0;
     for(int k=0;k<Math.Min(100,400*spacing/scale+1)&&k+index<a.wave.Length;k++)peak=Math.Max(peak,Math.Abs(a.wave[index+k]-128));
     double v=Math.Min(height*.46,peak*height/130+.45);
     ctx.BeginFigure(new Point(x+u,y+height/2-v),false,false);ctx.LineTo(new Point(x+u,y+height/2+v),true,false);
@@ -203,6 +203,7 @@ partial class Editor{
    Label(lane,Short(t),t*scale+5,3,"#B4A4C8",70);
    for(int j=0;j<5;j++)Block(lane,(t+j*step/5)*scale,18,1,j==0?7:3,"#626675");
   }
+  DrawBeats(width);
   if(total==0)Label(lane,"Добавьте видео из медиатеки",20,vY+rowH/2-8,"#9399A7",280);
   double x=0;int ci=0;
   foreach(var c in p.clips){
@@ -211,12 +212,12 @@ partial class Editor{
    if(c==current){bar.Stroke=Ink("#D6AEFF");bar.StrokeThickness=1.5;}
    if(w>12)Block(lane,x+1,vY+2,w-3,2,c==current?"#E6C5FF":"#A479E9");
    double thumb=Math.Min(76,w*.42);
-   if(w>75)Put(lane,new Image{Source=a.pic,Width=thumb,Height=rowH-10,Stretch=Stretch.UniformToFill,ClipToBounds=true},x+4,vY+4);
+   if(w>75)Put(lane,new Image{Source=useProxy&&a.proxyPic!=null?a.proxyPic:a.pic,Width=thumb,Height=rowH-10,Stretch=Stretch.UniformToFill,ClipToBounds=true},x+4,vY+4);
    double pad=w>75?thumb+10:6;
    double tagWidth=p.Overlap(ci)*scale;
    if(tagWidth>0&&rowH<38)pad=Math.Max(pad,tagWidth+5);
-   if(w>pad+12)Label(lane,Name(c.file),x+pad,vY+rowH/2-9+(tagWidth>0&&rowH>=38?8:0),"#FFFFFF",w-pad-6);
-   if(a.audio){Block(lane,x,vY+1+rowH,w-1,rowH-4,c.muted?"#35363C":"#1E504B");Peaks(a,c.start,x,vY+1+rowH,w,rowH-4);}
+   if(w>pad+12)Label(lane,(Rate(c)<1?F(Rate(c)*100)+"% ":"")+Name(c.file),x+pad,vY+rowH/2-9+(tagWidth>0&&rowH>=38?8:0),"#FFFFFF",w-pad-6);
+   if(a.audio){Block(lane,x,vY+1+rowH,w-1,rowH-4,c.muted?"#35363C":"#1E504B");Peaks(a,c.start,x,vY+1+rowH,w,rowH-4,Rate(c));}
    foreach(bool face in new[]{true,false}){
     foreach(var key in KeysOf(c,face)){
      if(key.t<c.start||key.t>=c.start+p.Span(ci))continue;
@@ -307,7 +308,8 @@ partial class Editor{
    }
    if(trim==0){Seek(SnapNear(pt.X/scale));return;}
    double t=old+(pt.X-baseTime)/fixedScale;
-   if(trim<0)current.start=Clamp(t,0,current.end-Step*.98);else current.end=Clamp(t,current.start+Step*.98,assets[current.file].duration);
+   if(trim>0&&p.bpm>0&&!Keyboard.Modifiers.HasFlag(ModifierKeys.Alt)){double edge=Start(p.sel)-current.start-p.Overlap(p.sel+1);t=Snap(Beat(edge+t,p.bpm))-edge;}
+   if(trim<0)current.start=Clamp(t,0,current.end-Step*.98);else current.end=Clamp(t,current.start+Step*.98,SourceLimit());
    pos=Start(p.sel)+(trim<0?0:p.Span(p.sel)-Step*.5);Load(current,trim<0?current.start:current.end-p.Overlap(p.sel+1)-Step*.5);Timeline();Clock();
   };
   lane.MouseLeftButtonUp+=(s,e)=>{

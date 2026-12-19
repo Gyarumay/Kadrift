@@ -100,7 +100,7 @@ partial class Editor{
    graph+="amix=inputs="+tracks+":duration=longest:normalize=0[all];";src="[all]";
   }
   string format="aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS,asetnsamples=n=480:p=0";
-  string a=src+format;
+  string a=src+format+Tempo(c);
   if(c.lowcut)a+=",highpass=f=85";
   if(c.clean)a+=",afftdn=nr=12:nf=-35";
   if(c.bass!=0)a+=",bass=g="+F(c.bass)+":f=130";
@@ -150,7 +150,7 @@ partial class Editor{
   return "pow(10,("+sum+")/20)";
  }
  SoundBus PrepareAudio(double t){
-  Silence();string input=MediaInput(loaded,t,assets[loaded].duration-t);int next;
+  Silence();string input=ClipInput(current,t,SourceLimit()-t);int next;
   string graph=srcMode?SoundGraph(p,current,ref input,out next,t,pos,true):CrossAudio(p,p.sel,Math.Max(0,t-current.start),ref input,out next);
   if(!assets[loaded].audio&&(srcMode||p.Overlap(p.sel)==0&&p.music==null&&!p.layers.Any(l=>l.gain>0))){if(!assets[loaded].still)Info("В файле нет аудиопотока");return null;}
   var b=bus=new SoundBus();b.Start(input+" -filter_complex "+Q(graph)+" -map [s] -t "+F(Math.Max(.02,(srcMode?assets[loaded].duration:current.end)-t)));

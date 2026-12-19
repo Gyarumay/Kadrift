@@ -31,22 +31,22 @@ partial class Editor{
   var r=At(c,face,c.start);
   return "crop=iw*"+F(r.Width)+":ih*"+F(r.Height)+":iw*"+F(r.X)+":ih*"+F(r.Y)+":exact=1,scale="+w+":"+h+",setsar=1["+label+"]";
  }
- string SegmentCommand(string input,double len,string seg){
-  return "-v error -nostdin "+input+" -/filter_complex filters.txt -map [v] -map [s] -t "+F(len)+" -r "+FPS+" -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 18 -c:a pcm_s16le -ac 2 "+seg;
+ string SegmentCommand(string input,double len,string seg,int id=1){
+  return "-v error -nostdin "+input+" -/filter_complex filters.txt -map [v] -map [s] -t "+F(len)+" -r "+FPS+" -fps_mode cfr -pix_fmt yuv420p "+CodecArgs(id,FPS)+" -c:a pcm_s16le -ac 2 "+seg;
  }
- string JoinCommand(Project proj,string partial){
+ string JoinCommand(Project proj,string partial,string af=""){
   string mix="-map 0:a";
-  return "-v error -nostdin -f concat -safe 0 -i parts.txt "+mix+" -map 0:v -c:v copy -video_track_timescale "+FPS+" -c:a aac -b:a 192k -t "+F(Math.Max(Step,Snap(proj.Total())))+" -movflags +faststart "+Q(partial);
+  return "-v error -nostdin -f concat -safe 0 -i parts.txt "+mix+" -map 0:v -c:v copy -video_track_timescale "+FPS+af+" -c:a aac -b:a 192k -t "+F(Math.Max(Step,Snap(proj.Total())))+" -movflags +faststart "+Q(partial);
  }
- void Render(Project proj,string dest,Action<string,double> progress){
+ void RenderFile(Project proj,string dest,Action<string,double> progress,OutputSpec spec,int id){
   var tmp=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"Kadrift-"+Guid.NewGuid().ToString("N")));
   string partial=Path.Combine(Path.GetDirectoryName(dest),Guid.NewGuid().ToString("N")+".mp4");
   try{
    int w=proj.W(),h=proj.H();var list=new List<string>();
    foreach(var c in proj.clips){
     int i=list.Count;double before=proj.AtTime(i),len=Math.Max(Step,Snap(before+proj.Span(i))-Snap(before));
-    Action<double> notify=v=>progress("Фрагмент "+(i+1)+" из "+proj.clips.Count,.96*(before+v*len)/proj.Total());notify(0);
-    string input=MediaInput(c.file,c.start,c.Length());int idx;
+    Action<double> notify=v=>progress("Фрагмент "+(i+1)+" из "+proj.clips.Count,(spec!=null&&spec.target>=0?.90:.96)*(before+v*len)/proj.Total());notify(0);
+    string input=ClipInput(c,c.start,c.Length());int idx;
     string audio=CrossAudio(proj,i,0,ref input,out idx);
     string video=CrossVideo(proj,i,w,h,tmp.FullName,ref input,ref idx);
     if(VisibleLayers(proj,before,before+len).Any())video=video.Substring(0,video.Length-3)+"[root]"+LayerGraph(proj,ref input,ref idx,before,before+len,w,h,"root",FPS);
@@ -54,18 +54,20 @@ partial class Editor{
     string filter=video+";"+audio;
     string seg=list.Count+".mkv";
     File.WriteAllText(Path.Combine(tmp.FullName,"filters.txt"),filter,new System.Text.UTF8Encoding(false));
-    Encode(SegmentCommand(input,len,seg),tmp.FullName,notify,len);
+    Encode(SegmentCommand(input,len,seg,id),tmp.FullName,notify,len);
     list.Add("file '"+seg+"'\nduration "+F(len));
    }
-   progress("Сборка MP4",.96);File.WriteAllLines(Path.Combine(tmp.FullName,"parts.txt"),list);
+   File.WriteAllLines(Path.Combine(tmp.FullName,"parts.txt"),list);
 
-   Encode(JoinCommand(proj,partial),tmp.FullName,v=>progress("Сборка MP4",.96+.04*v),proj.Total());if(cancelRender)throw new OperationCanceledException();
+   var af=Master(spec,tmp.FullName,proj.Total(),progress);
+   progress("Сборка MP4",.96);
+   Encode(JoinCommand(proj,partial,af),tmp.FullName,v=>progress("Сборка MP4",.96+.04*v),proj.Total());if(cancelRender)throw new OperationCanceledException();
    if(File.Exists(dest))File.Replace(partial,dest,null);else File.Move(partial,dest);
   }finally{if(File.Exists(partial))File.Delete(partial);tmp.Delete(true);}
  }
  volatile bool cancelRender;
  volatile Process encoder;
- void Encode(string args,string dir,Action<double> report,double duration){
+ string Encode(string args,string dir,Action<double> report,double duration){
   if(cancelRender)throw new OperationCanceledException();
   var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),"-progress pipe:1 -nostats "+args){WorkingDirectory=dir,UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true,RedirectStandardOutput=true};
   using(var proc=Process.Start(pi)){
@@ -78,12 +80,13 @@ partial class Editor{
     }
     proc.WaitForExit();if(cancelRender)throw new OperationCanceledException();
     if(proc.ExitCode!=0)throw new Exception(err.Result);
+    return err.Result;
    }finally{encoder=null;}
   }
  }
  async void Export(){
   if(busy||p.clips.Count==0){Info("Добавьте видео на таймлайн");return;}
-  Stop();var d=new SaveFileDialog{FileName=p.kind==0?"Short":"Video",Filter="Видео H.264|*.mp4"};
+  Stop();var spec=Options();if(spec==null)return;var d=new SaveFileDialog{FileName=p.kind==0?"Short":"Video",Filter="Видео H.264|*.mp4"};
   if(d.ShowDialog(win)!=true)return;
   string dest=d.FileName;
   if(p.files.Contains(dest,StringComparer.OrdinalIgnoreCase)){Error("Выберите другое имя, чтобы сохранить исходник.");return;}
@@ -102,10 +105,10 @@ partial class Editor{
   string failure=null;
   try{
    var snapshot=js.Deserialize<Project>(State());
-   await Task.Run(()=>Render(snapshot,dest,(label,value)=>win.Dispatcher.Invoke(()=>{if(!cancelRender){msg.Text=label+"     "+(int)(100*value)+" %";progress.Value=value;}})));
+   await Task.Run(()=>Render(snapshot,dest,(label,value)=>win.Dispatcher.Invoke(()=>{if(!cancelRender){msg.Text=label+"     "+(int)(100*value)+" %";progress.Value=value;}}),spec));
    Info("Экспорт завершён   •   "+dest);
   }catch(OperationCanceledException){Info("Экспорт отменён");}catch(Exception e){failure=e.Message;}finally{busy=false;win.IsEnabled=true;dialog.Close();win.Activate();}
-  if(failure!=null)Error(failure);
+  if(failure!=null)Error(failure);else if(!cancelRender&&spec.warning!=null)MessageBox.Show(win,spec.warning,"Kadrift");
  }
 
 }

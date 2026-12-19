@@ -34,7 +34,7 @@ try {
         "/reference:$framework\WPF\PresentationCore.dll",
         "/reference:$framework\WPF\WindowsBase.dll",
         '/reference:System.Xaml.dll', '/reference:System.Web.Extensions.dll',
-        '/reference:Microsoft.CSharp.dll', '/reference:System.Net.Http.dll'
+        '/reference:Microsoft.CSharp.dll', '/reference:System.Net.Http.dll', '/reference:System.Windows.Forms.dll'
     )
     if ($full) {
         # The catalog is an array of arrays. Read rows without unrolling nested arrays.

@@ -150,6 +150,7 @@ partial class Editor{
  void Layout(){
   var area=W<Grid>("ProgramArea");var portrait=W<Grid>("Portrait");
   double w=Math.Min(area.ActualWidth,area.ActualHeight*Aspect);portrait.Width=w;portrait.Height=w/Aspect;lower.Stretch=Fitted(current)?Stretch.Uniform:Stretch.Fill;
+  ShowZone(w,portrait.Height);
   W<Border>("Safe").Margin=p.kind==0?new Thickness(w*.07,w*.16,w*.15,w*.34):new Thickness(w*.05,portrait.Height*.05,w*.05,portrait.Height*.05);
   var sb=W<Grid>("SourceBox");sb.Visibility=loaded==null?Visibility.Hidden:Visibility.Visible;
   W<TextBlock>("Empty").Visibility=loaded==null?Visibility.Visible:Visibility.Collapsed;

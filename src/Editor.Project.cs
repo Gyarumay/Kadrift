@@ -32,6 +32,7 @@ public class Pose{
 }
 public class GradeKey{public double t,b,c,s;public GradeKey Copy(){return (GradeKey)MemberwiseClone();}}
 public class Clip{
+ public double speed=1;
  public double lastTop=32,seconds=.5;
  public string transition="";
  public bool fit;
@@ -62,6 +63,7 @@ public class Clip{
   public double End(){return start+duration;}
  }
 public class Project{
+ public double bpm;
  public List<double> marks=new List<double>();
  public List<Layer> layers=new List<Layer>();
  public int fps=30,rows=2;
@@ -86,6 +88,7 @@ public class Project{
  public double Total(){return AtTime(clips.Count);}
 }
 class Asset{
+ public double fps;public string proxy;public BitmapImage proxyPic;
  public double duration;
  public int w,h;
  public bool still,audio;public int tracks;

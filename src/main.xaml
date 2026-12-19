@@ -1,4 +1,4 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Kadrift 7.1   /   Видеомонтаж" Background="#0D0913" Foreground="#F0EBF8" FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Ideal" MinWidth="1030" MinHeight="685" Width="1400" Height="870" WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True">
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Kadrift 7.2   /   Видеомонтаж" Background="#0D0913" Foreground="#F0EBF8" FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Ideal" MinWidth="1030" MinHeight="685" Width="1400" Height="870" WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True">
 <Window.Resources>
 <LinearGradientBrush x:Key="Accent" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#C8A6FF" Offset="0"/><GradientStop Color="#AB82FA" Offset="1"/></LinearGradientBrush>
 <Style TargetType="Button">
@@ -43,7 +43,7 @@
 <Button Name="Shorts" Content="Shorts   9:16" ToolTip="Shorts" Padding="10,4"/>
 </StackPanel>
 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-<Button Name="Help" Style="{StaticResource ico}" Content="&#xE897;" ToolTip="Горячие клавиши   F1"/>
+<Button Name="ProxySettings" Content="Прокси" ToolTip="Настройки превью"/><Button Name="Help" Style="{StaticResource ico}" Content="&#xE897;" ToolTip="Горячие клавиши   F1"/>
 <Button Name="Fps" Content="60 fps" ToolTip="Переключить 30 / 60 кадров в секунду"/><Button Name="Quality" Content="1080 × 1920   ▾" ToolTip="Переключить разрешение" Margin="8,0"/>
 <Button Name="Export" Background="{StaticResource Accent}" Foreground="#1B0D31" FontWeight="SemiBold" Padding="16,4" Content="Экспорт   ↗" ToolTip="Экспорт MP4    Ctrl+E"/></StackPanel>
 <TextBlock Name="Title" VerticalAlignment="Center" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#DED3EF"/></DockPanel></Border>
@@ -99,7 +99,7 @@
 <Grid Name="ProgramArea" Margin="5"><Grid Name="Portrait" Background="#07080A" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True"><Grid><Rectangle Name="Bottom"/><Rectangle Name="Top" VerticalAlignment="Top"/></Grid>
 <Border Name="Seam" Height="10" VerticalAlignment="Top" Background="Transparent" Cursor="SizeNS" ToolTip="Потяните границу для изменения высоты"><Border Height="2" Width="32" Background="#99FFFFFF"/></Border>
 <Canvas Name="Words" ClipToBounds="True"/><Image Name="BlendPreview" Stretch="Fill" IsHitTestVisible="False"/><Image Name="Inserts" Stretch="Fill" IsHitTestVisible="False"/>
-<Border Name="LayerGuide" HorizontalAlignment="Left" VerticalAlignment="Top" BorderBrush="#E6ADFF" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False"/><Border Name="Safe" Visibility="Collapsed" BorderBrush="#80FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+<Border Name="LayerGuide" HorizontalAlignment="Left" VerticalAlignment="Top" BorderBrush="#E6ADFF" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False"/><Canvas Name="SocialZones" IsHitTestVisible="False" ClipToBounds="True"/><Border Name="Safe" Visibility="Collapsed" BorderBrush="#80FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
 <TextBlock Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#494B56" FontSize="23" Text="9 : 16"/></Grid></Grid></DockPanel>
 <GridSplitter Name="InspectorSplit" Grid.Column="5" HorizontalAlignment="Stretch" Background="Transparent"/>
 <DockPanel Name="InspectorPane" Grid.Column="6" ClipToBounds="True" Background="#1A1424"><Border DockPanel.Dock="Top" Style="{StaticResource bar}"><DockPanel><TextBlock Text="Инспектор" VerticalAlignment="Center"/><Button DockPanel.Dock="Right" Name="Reset" Style="{StaticResource ico}" Content="&#xE72C;" ToolTip="Сбросить кадрирование и ключи движения"/><TextBlock Name="Target" Margin="8,0,0,0" Foreground="#C4ACED" VerticalAlignment="Center" FontWeight="Normal" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
@@ -128,6 +128,8 @@
 <Button Name="Fade" Margin="2,6"/><UniformGrid Columns="2"><Button Name="TitleCenter" Content="В центр"/><Button Name="ClearText" Content="Очистить"/></UniformGrid>
 </StackPanel>
 <StackPanel Name="FramePanel">
+<Button Name="GameFX" Content="Игровые эффекты"/>
+<Button Name="ShortsTools" Content="Shorts • раскладки и зоны"/>
 <StackPanel Name="InsertSettings" Visibility="Collapsed" Background="#252030" Margin="0,0,0,9">
 <TextBlock Name="InsertTitle" TextTrimming="CharacterEllipsis" Margin="6" Foreground="#EDCDFF"/>
 <StackPanel Name="InsertParams" Margin="6,0"/>
@@ -150,6 +152,7 @@
 </StackPanel>
 </StackPanel>
 <StackPanel Name="AudioPanel" Visibility="Collapsed">
+<Button Name="Moments" Content="Найти моменты"/>
 <Button Name="Stream" ToolTip="Нажимайте для смены звуковой дорожки клипа"/>
 <StackPanel Name="Mixer"/><StackPanel Name="Master"/>
 <UniformGrid Columns="2" Margin="0,6"><Button Name="MuteVoice" Padding="2,6"/><Button Name="MuteMusic" Padding="2,6"/></UniformGrid>
@@ -217,7 +220,7 @@
 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="148"/><ColumnDefinition/></Grid.ColumnDefinitions>
 <Canvas Name="Labels" Background="#21192D"/>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Height="24"><Button Name="AddTrack" Content="+V" Padding="5,1" ToolTip="Добавить дорожку"/><Button Name="LessTrack" Content="−V" Padding="5,1" ToolTip="Убрать пустую дорожку"/><TextBlock Name="Duration" FontFamily="Consolas" Foreground="#BEC5D2" FontSize="11" VerticalAlignment="Center" Margin="5,1,0,0"/></StackPanel><ScrollViewer Name="Scroll" Grid.Column="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled" CanContentScroll="False"><Canvas Name="Lane" Background="#110E18" ClipToBounds="True"/></ScrollViewer></Grid></DockPanel>
-<Border Grid.Row="4" Background="#211A2C" Padding="13,0"><DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#A9AEB9" VerticalAlignment="Center" Text="F1   Справка      •      KADRIFT   7.1"/><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,18,0" VerticalAlignment="Center"><TextBlock Text="OUT" Foreground="#AEB1BE" FontSize="11" Margin="0,0,7,0"/><Grid Width="87" Height="6" Background="#0D0913"><Rectangle Name="Signal" Fill="#62DDB8" HorizontalAlignment="Left" Width="0"/></Grid><TextBlock Name="Level" Text="−∞ dB" Foreground="#B4E9DE" FontFamily="Consolas" Width="56" Margin="7,0,0,0"/></StackPanel><TextBlock Name="Status" VerticalAlignment="Center" Foreground="#C7BBD8" FontSize="12" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+<Border Grid.Row="4" Background="#211A2C" Padding="13,0"><DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#A9AEB9" VerticalAlignment="Center" Text="F1   Справка      •      KADRIFT   7.2"/><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,18,0" VerticalAlignment="Center"><TextBlock Text="OUT" Foreground="#AEB1BE" FontSize="11" Margin="0,0,7,0"/><Grid Width="87" Height="6" Background="#0D0913"><Rectangle Name="Signal" Fill="#62DDB8" HorizontalAlignment="Left" Width="0"/></Grid><TextBlock Name="Level" Text="−∞ dB" Foreground="#B4E9DE" FontFamily="Consolas" Width="56" Margin="7,0,0,0"/></StackPanel><TextBlock Name="Status" VerticalAlignment="Center" Foreground="#C7BBD8" FontSize="12" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
 <Border Name="Welcome" Margin="0,-37,0,0" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed">
 <Border.Background><RadialGradientBrush Center="0.5,0.42" GradientOrigin="0.5,0.42" RadiusX="0.63" RadiusY="0.81"><GradientStop Color="#302044" Offset="0"/><GradientStop Color="#181122" Offset=".65"/><GradientStop Color="#100C17" Offset="1"/></RadialGradientBrush></Border.Background>
 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">

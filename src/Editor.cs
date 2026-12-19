@@ -25,7 +25,7 @@ using Microsoft.Win32;
 using R=System.Windows.Shapes.Rectangle;
 using Path=System.IO.Path;
 partial class Editor{
- double Aspect{get{return p.W()/(double)p.H();}}
+ double Aspect{get{return ContextProject.W()/(double)ContextProject.H();}}
  string FormatName{get{return new[]{"9:16","16:9","1:1"}[p.kind];}}
  bool Fitted(Clip c){return c.opt[0]==0&&c.fit;}
  Clip Fresh(string f){
@@ -132,7 +132,7 @@ partial class Editor{
  void SetJoin(int n,bool all){
   if(p.clips.Count<2||n<0)return;
   Stop();Change();int i=JoinIndex;
-  for(int j=1;j<p.clips.Count;j++)if(all||i==j){p.clips[j].transition=transitions[n];p.clips[j].seconds=p.clips[i].seconds;}
+  for(int j=1;j<p.clips.Count;j++)if(all||i==j){p.clips[j].transition=transitions[n];p.clips[j].seconds=p.clips[i].seconds;AlignBeat(j);}
   Select(i,p.Overlap(i)*.5);
   Info((all?"Все стыки":"Стык "+i+" → "+(i+1))+"   •   "+titles[n]+"   •   Длина монтажа   "+TC(p.Total()));
  }
@@ -155,7 +155,7 @@ partial class Editor{
  string Scene(Clip c,int w,int h,ref string input,ref int idx,string folder,string tag,double start){
   int top=(int)Math.Round(h*c.opt[0]/200)*2;
   var part=c.Clone();part.start=start;
-  string video=Composite(part,w,h,top,ref input,ref idx,folder,tag).Replace("[0:v]","[0:v]fps="+FPS+","+Grade(c,start));
+  string video=Composite(part,w,h,top,ref input,ref idx,folder,tag).Replace("[0:v]","[0:v]"+StretchTime(c)+"fps="+FPS+","+Grade(c,start));
   if(!string.IsNullOrWhiteSpace(c.caption)){
    string png="title"+tag+".png";win.Dispatcher.Invoke(()=>Raster(c,w,h,Path.Combine(folder,png)));
    input+=" -loop 1 -framerate "+FPS+" -i "+png;
@@ -176,7 +176,7 @@ partial class Editor{
   string video=Scene(c,w,h,ref input,ref idx,folder,"A",c.start);
   if(d==0)return video;
   var prev=project.clips[i-1];double start=prev.end-d;
-  string tail=MediaInput(prev.file,start,d);int k=1;
+  string tail=ClipInput(prev,start,d);int k=1;
   string other=Scene(prev,w,h,ref tail,ref k,folder,"B",start);
   string norm="fps="+FPS+",format=yuv444p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS";
   video=video.Substring(0,video.Length-3)+","+norm+"[newScene];"+ShiftGraph(other,idx)+";[outgoingv]"+norm+",tpad=stop_mode=clone:stop_duration=0.15[oldScene];[oldScene][newScene]xfade=transition="+c.transition+":duration="+F(d)+":offset=0,format=yuv420p[v]";
@@ -187,7 +187,7 @@ partial class Editor{
   string graph=SoundGraph(project,c,ref input,out idx,c.start+skip,before+skip,false);
   if(d<=skip+.00001)return graph;
   var prev=project.clips[i-1];double at=prev.end-d;
-  string tail=MediaInput(prev.file,at,d);int k;
+  string tail=ClipInput(prev,at,d);int k;
   string other=SoundGraph(project,prev,ref tail,out k,at,before,false);
   double remaining=d-skip;
   string pair=graph.Substring(0,graph.Length-3)+"[soundNext];"+ShiftGraph(other,idx)+";[outgoings]atrim=start="+F(skip)+":end="+F(d)+",asetpts=PTS-STARTPTS[soundPrev];[soundPrev][soundNext]acrossfade=ns="+Math.Max(1,(int)Math.Round(remaining*48000))+"[s]";
@@ -195,7 +195,7 @@ partial class Editor{
  }
 
 
- int FPS{get{return p.fps==60?60:30;}}
+ int FPS{get{return ContextProject.fps==60?60:30;}}
  double Step{get{return 1.0/FPS;}}
  Layer selected,dragLayer,baseline;
  int trimLayer;
@@ -235,8 +235,8 @@ partial class Editor{
   string input="-f lavfi -i "+Q("color=black@0:s="+w+"x"+h+":r="+fps+",format=rgba");
   string graph="[0:v]null[root]"+LayerGraph(p,ref input,ref index,from,until,w,h,"root",fps);
   string cmd="-v error -nostdin "+input+" -filter_complex "+Q(graph)+" -map [v] -an "+(play?"-t "+F(until-from):"-frames:v 1")+" -pix_fmt bgra -f rawvideo -";
-  var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),cmd){CreateNoWindow=true,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
   try{
+   var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),PreviewInputs(cmd)){CreateNoWindow=true,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
    using(var pr=Process.Start(pi)){
     overlayProcess=pr;var err=pr.StandardError.ReadToEndAsync();var pipe=pr.StandardOutput.BaseStream;
     var buffer=new byte[w*h*4];int frame=0;var bmp=new WriteableBitmap(w,h,96,96,PixelFormats.Bgra32,null);
@@ -253,7 +253,7 @@ partial class Editor{
     }
     if(token==layerToken)overlayProcess=null;
    }
-  }catch(Exception e){if(token==layerToken)Info("Вставка   •   "+e.Message);}
+  }catch(Exception e){Diagnostics.Log(e);if(token==layerToken)Info("Вставка   •   "+e.Message);}
  }
  Process blendProcess;TaskCompletionSource<bool> blendReady;
  void CancelBlend(){
@@ -270,11 +270,11 @@ partial class Editor{
   var image=W<Image>("BlendPreview");var ready=blendReady=new TaskCompletionSource<bool>();
   try{
    Directory.CreateDirectory(dir);
-   string input=MediaInput(current.file,current.start,d+.12);
+   string input=ClipInput(current,current.start,d+.12);
    string graph=CrossVideo(p,junction,w,h,dir,ref input,ref idx);
    File.WriteAllText(Path.Combine(dir,"join.txt"),graph,new System.Text.UTF8Encoding(false));
    string cmd="-v error -nostdin "+input+" -/filter_complex join.txt -map [v] -an -ss "+F(skip)+(play?" -t "+F(d-skip):" -frames:v 1")+" -pix_fmt bgra -f rawvideo -";
-  var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),cmd){WorkingDirectory=dir,CreateNoWindow=true,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
+  var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),PreviewInputs(cmd)){WorkingDirectory=dir,CreateNoWindow=true,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
   try{
    using(var pr=Process.Start(pi)){
     blendProcess=pr;var err=pr.StandardError.ReadToEndAsync();var pipe=pr.StandardOutput.BaseStream;
@@ -293,9 +293,9 @@ partial class Editor{
     }
     if(token==generation)blendProcess=null;
    }
-  }catch(Exception e){if(token==generation)Info("Переход   •   "+e.Message);}
+  }catch(Exception e){Diagnostics.Log(e);if(token==generation)Info("Переход   •   "+e.Message);}
 
-  }catch(Exception e){if(token==generation)Info("Переход   •   "+e.Message);}
+  }catch(Exception e){Diagnostics.Log(e);if(token==generation)Info("Переход   •   "+e.Message);}
   finally{ready.TrySetResult(false);try{Directory.Delete(dir,true);}catch(Exception failureToLog){Diagnostics.Log(failureToLog);}}
  }
  void OverlaySettings(){
@@ -671,12 +671,12 @@ partial class Editor{
   string file=loaded;var a=assets[file];
   int w=Math.Max(2,Math.Min(1280,a.w));int h=Math.Max(2,(int)Math.Round(w*(double)a.h/a.w));
   if(h>1280){h=1280;w=Math.Max(2,(int)Math.Round(h*(double)a.w/a.h));}
-  double t=Clamp(srcTime,0,Math.Max(0,a.duration-Step));
+  double t=Clamp(srcTime,0,Math.Max(0,SourceLimit()-Step));
   if(!play){await Task.Delay(65);if(token!=generation)return;}
   SoundBus sound=play?PrepareAudio(t):null;
-  string args="-v error -nostdin "+MediaInput(file,t,a.duration-t)+" -an -sn -vf "+Grade(current,t)+"fps="+FPS+",scale="+w+":"+h+":flags=fast_bilinear -pix_fmt bgra "+(play?"":"-frames:v 1 ")+"-f rawvideo -";
-  var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),args){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+  string args="-v error -nostdin "+ClipInput(current,t,SourceLimit()-t)+" -an -sn -vf "+StretchTime(current)+Grade(current,t)+"fps="+FPS+",scale="+w+":"+h+":flags=fast_bilinear -pix_fmt bgra "+(play?"":"-frames:v 1 ")+"-f rawvideo -";
   try{
+   var pi=new ProcessStartInfo(MediaTools.Find("ffmpeg"),PreviewMain(args)){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
    using(var proc=Process.Start(pi)){
     decoder=proc;var err=proc.StandardError.ReadToEndAsync();
     var stream=proc.StandardOutput.BaseStream;var bytes=new byte[w*h*4];
@@ -703,7 +703,7 @@ partial class Editor{
     }
     if(token==generation){decoder=null;if(frame==0&&play)Stop();}
    }
-  }catch(Exception e){if(token==generation){Info(e.Message);if(play)Stop();}}
+  }catch(Exception e){Diagnostics.Log(e);if(token==generation){Info(e.Message);if(play)Stop();}}
  }
 
  double pos,srcTime,scale=1;
@@ -736,7 +736,7 @@ partial class Editor{
  }
  static Asset Probe(string file){
   var a=new Asset();
-  string meta=System.Text.Encoding.UTF8.GetString(Run("ffprobe","-v error -show_entries stream=codec_type,width,height:stream_disposition=attached_pic:stream_side_data=rotation:format=duration -of json "+Q(file)));
+  string meta=System.Text.Encoding.UTF8.GetString(Run("ffprobe","-v error -show_entries stream=codec_type,width,height,avg_frame_rate:stream_disposition=attached_pic:stream_side_data=rotation:format=duration -of json "+Q(file)));
   dynamic data=new JavaScriptSerializer().DeserializeObject(meta);
   a.still=new[]{".bmp",".png",".jpg",".jpeg",".webp"}.Contains(Path.GetExtension(file).ToLowerInvariant());
   a.duration=a.still?4:double.Parse(data["format"]["duration"],CultureInfo.InvariantCulture);
@@ -744,6 +744,7 @@ partial class Editor{
    if((string)st["codec_type"]=="audio"){a.audio=true;a.tracks++;}
    if((string)st["codec_type"]=="video"&&a.w==0){
     if(st.ContainsKey("disposition")&&(int)((Dictionary<string,object>)st["disposition"])["attached_pic"]==1)continue;
+    if(st.ContainsKey("avg_frame_rate"))a.fps=FrameRate((string)st["avg_frame_rate"]);
     a.w=(int)st["width"];a.h=(int)st["height"];
     if(st.ContainsKey("side_data_list"))foreach(Dictionary<string,object> sd in (object[])st["side_data_list"])
      if(sd.ContainsKey("rotation")&&Math.Abs(Convert.ToInt32(sd["rotation"]))%180==90){int z=a.w;a.w=a.h;a.h=z;}
@@ -759,7 +760,7 @@ partial class Editor{
  async Task LoadAsset(string f){
   if(assets.ContainsKey(f))return;
   var a=await Task.Run(()=>Probe(f));assets[f]=a;
-  if(a.audio)Wave(f,a);
+  if(a.audio)Wave(f,a);QueueProxy(f);
  }
  async void Wave(string f,Asset a){
   try{string merge=a.tracks>1?" -filter_complex "+Q(string.Concat(Enumerable.Range(0,a.tracks).Select(i=>"[0:a:"+i+"]"))+"amix=inputs="+a.tracks+":normalize=0[sum]")+" -map [sum]":"";
@@ -1015,7 +1016,7 @@ partial class Editor{
   updating=false;UpdateFx();MotionUI();WordsUI();Layout();Header();
  }
  void Refresh(){
-  updating=true;W<Slider>("Scrub").Maximum=loaded==null?1:assets[loaded].duration;updating=false;
+  updating=true;W<Slider>("Scrub").Maximum=loaded==null?1:SourceLimit();updating=false;
   foreach(var item in W<StackPanel>("Bin").Children.OfType<Border>())item.Background=Ink((string)item.Tag==loaded?"#463062":"#282133");
   Text("Meta",loaded==null?"":assets[loaded].w+" × "+assets[loaded].h);
   Text("Target",loaded==null?"Параметры кадра":(p.clips.Contains(current)?"Клип "+(p.sel+1)+"   /   ":"Источник   /   ")+Name(loaded));
@@ -1150,7 +1151,7 @@ partial class Editor{
   W<Grid>("SourceArea").SizeChanged+=(s,e)=>Layout();W<Grid>("ProgramArea").SizeChanged+=(s,e)=>Layout();
   Click("Import",()=>Choose(false));Click("Track",()=>Choose(true));Click("RemoveMusic",()=>{Change();p.music=null;Music();Refresh();});
   Click("New",()=>{if(!busy&&Confirm()){projectPath=null;p=new Project{fps=60,kind=1};WorkspaceMode("Edit");ToggleTool(false);undo.Clear();redo.Clear();clean=State();Restore();}});
-  Click("Open",()=>Open(null));Click("Save",()=>Save(false));Click("Export",Export);
+  Click("Open",()=>Open(null));Click("Save",()=>Save(false));Click("Export",Export);BindTools();
   Click("Undo",()=>History(true));Click("Redo",()=>History(false));Click("Help",Help);
   Click("Quality",()=>{Change();p.width=p.width==720?1080:720;Header();});
   Click("Play",()=>Toggle(false));Click("SrcPlay",()=>Toggle(true));Click("In",()=>Mark(true));Click("Out",()=>Mark(false));Click("Add",Add);
@@ -1340,7 +1341,7 @@ partial class Editor{
    if(args.Length==1&&args[0]=="--smoke")return ed.Smoke();
 #endif
    try{MediaTools.Find("ffmpeg");MediaTools.Find("ffprobe");}catch(FileNotFoundException missing){MessageBox.Show(missing.Message,"Kadrift");}
-   ed.win.WindowState=WindowState.Maximized;ed.timer.Start();
+   ed.Detect();ed.win.WindowState=WindowState.Maximized;ed.timer.Start();
    if(args.Length>0)ed.win.Loaded+=(s,e)=>ed.Open(args[0]);
    return app.Run(ed.win);
   }catch(Exception e){

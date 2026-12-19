@@ -49,7 +49,7 @@ partial class Editor{
  static void DownloadTrack(string url, string temp){
   try{
    using(var request=new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get,url)){
-    request.Headers.UserAgent.ParseAdd("Kadrift/7.1 (desktop video editor, CC0 library)");
+    request.Headers.UserAgent.ParseAdd("Kadrift/7.2.0 (desktop video editor, CC0 library)");
     using(var response=client.SendAsync(request).GetAwaiter().GetResult()){
      response.EnsureSuccessStatusCode();
      File.WriteAllBytes(temp,response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult());
