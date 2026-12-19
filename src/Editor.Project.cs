@@ -132,6 +132,6 @@ partial class Editor{
   fileFilter=0;W<TextBox>("Search").Clear();
   selected=null;polygon=pickColor=false;Stop();CancelLayers();W<Image>("Inserts").Source=null;Music();Bin();pos=0;
   if(p.clips.Count>0)Select( Math.Max(0,Math.Min(p.sel,p.clips.Count-1)),0);
-  else{current=new Clip();CancelDecoder();Silence();loaded=null;srcTime=0;Refresh();}
+  else{current=new Clip();CancelDecoder();Silence();loaded=null;srcMode=false;screen=null;source.ImageSource=upper.ImageSource=lower.ImageSource=null;srcTime=0;Refresh();}
  }
 }

@@ -21,6 +21,7 @@ using Path=System.IO.Path;
 partial class Editor {
 
  void BindTools(){
+  Click("Subtitles",()=>{if(busy)return;if(loaded==null||assets[loaded].still)ChooseStudio();else{Stop();new Studio(win,loaded).ShowDialog();}});Click("ReplaceClip",()=>ReplaceMedia(null));Click("TimelineAuto",()=>{if(busy)return;string f=selected!=null?selected.file:loaded;if(f==null||assets[f].still){ChooseStudio();return;}Stop();new Studio(win,f).ShowDialog();});Click("Studio",ChooseStudio);
   Click("ShortsTools",ShortsPanel);Click("Moments",Moments);
   Click("GameFX",GamePanel);Click("ProxySettings",ProxySettings);
  }

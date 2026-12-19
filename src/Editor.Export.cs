@@ -89,6 +89,7 @@ partial class Editor{
   Stop();var spec=Options();if(spec==null)return;var d=new SaveFileDialog{FileName=p.kind==0?"Short":"Video",Filter="Видео H.264|*.mp4"};
   if(d.ShowDialog(win)!=true)return;
   string dest=d.FileName;
+  if(!dest.EndsWith(".mp4",StringComparison.OrdinalIgnoreCase)){Error("Укажите расширение .mp4");return;}
   if(p.files.Contains(dest,StringComparer.OrdinalIgnoreCase)){Error("Выберите другое имя, чтобы сохранить исходник.");return;}
   busy=true;cancelRender=false;
   var dialog=new Window{Owner=win,Width=480,Height=245,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,Title="Kadrift   /   Экспорт",Background=Ink("#231B30"),Foreground=Brushes.White,ShowInTaskbar=false};
@@ -102,13 +103,14 @@ partial class Editor{
   Action abort=()=>{cancelRender=true;cancel.IsEnabled=false;msg.Text="Остановка…";var active=encoder;try{if(active!=null)active.Kill();}catch(Exception failureToLog){Diagnostics.Log(failureToLog);}};
   cancel.Click+=(s,e)=>abort();dialog.Closing+=(s,e)=>{if(busy){e.Cancel=true;abort();}};
   dialog.Show();win.IsEnabled=false;
-  string failure=null;
+  string failure=null;bool success=false;
   try{
    var snapshot=js.Deserialize<Project>(State());
    await Task.Run(()=>Render(snapshot,dest,(label,value)=>win.Dispatcher.Invoke(()=>{if(!cancelRender){msg.Text=label+"     "+(int)(100*value)+" %";progress.Value=value;}}),spec));
-   Info("Экспорт завершён   •   "+dest);
+   success=true;Info("Экспорт завершён   •   "+dest);
   }catch(OperationCanceledException){Info("Экспорт отменён");}catch(Exception e){failure=e.Message;}finally{busy=false;win.IsEnabled=true;dialog.Close();win.Activate();}
   if(failure!=null)Error(failure);else if(!cancelRender&&spec.warning!=null)MessageBox.Show(win,spec.warning,"Kadrift");
+   if(success)new Studio(win,dest).ShowDialog();
  }
 
 }

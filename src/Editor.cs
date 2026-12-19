@@ -354,6 +354,7 @@ partial class Editor{
    var bar=Block(lane,x,y+1,w-1,rowH-4,l==selected?"#A14087":"#692E66");bar.Stroke=Ink(l==selected?"#F1CAFF":"#9871BE");bar.StrokeThickness=l==selected?2:1;
    if(w>16)Label(lane,Name(l.file),x+6,y+rowH/2-9,"#FFFFFF",w-12);
    bar.ToolTip=Name(l.file)+"   /   "+TC(l.duration);bar.Cursor=Cursors.SizeAll;
+   bar.ContextMenu=MediaMenu(()=>{selected=l;ReplaceMedia(null);},()=>{selected=l;RemoveLayer();});
    bar.MouseLeftButtonDown+=(s,e)=>{
     e.Handled=true;var pt=e.GetPosition(lane);Stop();dragFrom=pt.X;trimLayer=pt.X-x<7?-1:x+w-pt.X<7?1:0;baseline=l.Copy();
     Seek(Clamp(pt.X/scale,l.start,l.End()-.001));Pick(l);dragLayer=l;lane.CaptureMouse();
@@ -964,6 +965,13 @@ partial class Editor{
    row.Children.Add(new TextBlock{Text=Short(a.duration),TextTrimming=TextTrimming.CharacterEllipsis,FontFamily=new FontFamily("Consolas"),Foreground=Ink("#BBA9D3"),Margin=new Thickness(0,3,0,0),FontSize=11});
    panel.Children.Add(row);
    var item=new Border{Child=panel,Tag=file,Background=Ink(file==loaded?"#463062":"#282133"),BorderThickness=new Thickness(2,0,0,0),BorderBrush=Ink(type==3?"#57CBAD":type==2?"#B593E9":"#A469FF"),CornerRadius=new CornerRadius(2),Padding=new Thickness(3,5,0,5),Margin=new Thickness(0,0,0,4),Cursor=Cursors.Hand,ToolTip=desc+"   "+(a.w>0?a.w+" × "+a.h+"\n":"")+file};
+   item.ContextMenu=MediaMenu(()=>ReplaceMedia(file),()=>RemoveMedia(file));
+   var actions=new System.Windows.Controls.Primitives.UniformGrid{Columns=2,Margin=new Thickness(0,3,0,0)};
+   var swap=new Button{Content="Заменить",Style=style,FontSize=11,Padding=new Thickness(2,2,2,2),ToolTip="Заменить во всём проекте"};
+   var del=new Button{Content="Удалить",Style=style,FontSize=11,Padding=new Thickness(2,2,2,2),ToolTip="Убрать из проекта, оставив файл на диске"};
+   swap.Click+=(s,e)=>ReplaceMedia(file);del.Click+=(s,e)=>RemoveMedia(file);
+   actions.Children.Add(swap);actions.Children.Add(del);
+   var group=new StackPanel();item.Child=null;group.Children.Add(panel);group.Children.Add(actions);item.Child=group;
    item.MouseLeftButtonDown+=(s,e)=>{
     Stop();if(a.w==0){if(e.ClickCount==2){Change();p.music=file;Music();Refresh();}return;}
     var c=Fresh(file);

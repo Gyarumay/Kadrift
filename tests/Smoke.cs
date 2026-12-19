@@ -94,6 +94,34 @@ partial class Editor
         }
         Require(AEscript(Path.Combine(Path.GetTempPath(),"Kadrift.mp4")).Contains("Kadrift"), "AE bridge");
         Console.WriteLine("OK - XAML, workspaces, project formats, catalog, timeline, AE script");
+        Require(B("Subtitles")!=null && B("ReplaceClip")!=null,"Visible commands");
+        Require((string)B("TimelineAuto").Content=="Автонарезка" && B("TimelineAuto").Parent==B("Cut").Parent && B("TimelineAuto").ActualWidth>0,"Timeline auto button");
+        saved=p;p=new Project();
+        assets["A.mp4"]=new Asset{w=640,h=360,duration=10};
+        assets["B.mp4"]=new Asset{w=640,h=360,duration=6};
+        p.files.Add("A.mp4");Bin();
+        Require(((Border)W<StackPanel>("Bin").Children[0]).ContextMenu.Items.Count==2,"Bin actions");
+        p.clips.Add(new Clip{file="A.mp4",end=10});p.clips.Add(new Clip{file="A.mp4",start=1,end=4});
+        p.sel=0;ApplyReplacement("A.mp4","B.mp4",false,null);
+        Require(p.clips[0].end==6&&p.clips[1].file=="A.mp4"&&p.files.Count==2,"Single replacement");
+        ApplyReplacement("A.mp4","B.mp4",true,null);
+        Require(p.clips[1].file=="B.mp4"&&p.files.Count==1,"Project replacement");
+        RemoveSpan(1);Edit("Delete");
+        Require(p.clips.Count==0&&loaded==null&&source.ImageSource==null,"Clear timeline");
+        p=saved;
+        Console.WriteLine("OK - media commands, replacement, delete, preview");
+        Require(Studio.Segments("00:00:00,000 --> 00:00:05,000\nA\n\n00:00:08,000 --> 00:00:28,000\nB",15).Count==3,"Speech cuts");
+        Require(Studio.Parts(78.28,30).Count==3&&Studio.Parts(60,15).Count==4,"Auto cuts");
+        string speech=Environment.GetEnvironmentVariable("KADRIFT_TEST_STUDIO");
+        if(!string.IsNullOrEmpty(speech)){
+            var studio=new Studio(null,speech);
+            var test=studio.VerifyMedia();
+            var loop=new System.Windows.Threading.DispatcherFrame();
+            test.ContinueWith(t=>win.Dispatcher.BeginInvoke(new Action(()=>loop.Continue=false)));
+            System.Windows.Threading.Dispatcher.PushFrame(loop);
+            test.GetAwaiter().GetResult();
+            studio.Close();
+        }
         string sample=Environment.GetEnvironmentVariable("KADRIFT_TEST_VIDEO");
         if(!string.IsNullOrEmpty(sample)) MediaSmoke(sample);
         return 0;
@@ -160,5 +188,21 @@ partial class Editor
         }
         Require(State()==state,"Batch keeps project intact");
         Console.WriteLine("OK - media smoke");
+    }
+}
+
+partial class Studio
+{
+    internal async System.Threading.Tasks.Task VerifyMedia()
+    {
+        await Transcribe();
+        if(Segments(subs.Text,30).Count==0)throw new Exception("No speech");
+        await Burn();
+        if(!File.Exists(active)||active==input)throw new Exception("Subtitle export");
+        length.Text="4";
+        await MakeClips(false);
+        var clips=Directory.GetFiles(folder,"Clip-*.mp4",SearchOption.AllDirectories);
+        if(clips.Length!=Parts(Editor.VideoDuration(input),4).Count)throw new Exception("Clip count");
+        Console.WriteLine("OK - Whisper, SRT, MP4, clips: "+clips.Length+" "+folder);
     }
 }

@@ -69,13 +69,19 @@ partial class Editor {
       if(!File.Exists(dest))File.Move(tmp,dest);
      }finally{proxyProcess=null;if(File.Exists(tmp))File.Delete(tmp);}
     }
-    var thumb=await Task.Run(()=>Probe(dest));
+    Asset thumb;
+    try{thumb=await Task.Run(()=>Probe(dest));}
+    catch(Exception damaged){
+     Diagnostics.Log(damaged);
+     if(File.Exists(dest)&&File.Exists(file)&&epoch==proxyEpoch)File.Delete(dest);
+     throw new IOException("Ошибка чтения кэша. При следующем обращении копия будет создана заново.",damaged);
+    }
     if(epoch!=proxyEpoch||!useProxy)return;
     a.proxy=dest;a.proxyPic=thumb.pic;
     Timeline();if(file==loaded&&!running&&!busy)Decode(false);
    }finally{proxyGate.Release();}
   }catch(Exception e){Diagnostics.Log(e);Info("Прокси недоступен • "+e.Message);}
-  finally{pending.Remove(file);}
+  finally{pending.Remove(file);if(epoch!=proxyEpoch&&useProxy&&p.files.Contains(file))QueueProxy(file);}
  }
  string PreviewInputs(string command){
   if(!useProxy)return command;

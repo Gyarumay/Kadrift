@@ -137,18 +137,7 @@ partial class Editor{
   if(action=="Cut"&&(t<Step*.98||t>p.Span(i)-Step*.98)){Info("Поставьте курсор внутри фрагмента");return;}
   Change();
   if(action=="Delete"){
-   double from=Start(i),to=from+p.Span(i);
-   foreach(var layer in p.layers.ToArray()){
-    if(layer.End()<=from)continue;
-    if(layer.start>=to){layer.start-=to-from;continue;}
-    double end=layer.End(),oldStart=layer.start;
-    if(end>to){
-     var tail=layer.Copy();tail.duration=end-to;tail.start=from;
-     if(!assets[tail.file].still)tail.offset+=to-oldStart;p.layers.Add(tail);
-    }
-    if(oldStart<from)layer.duration=from-oldStart;else p.layers.Remove(layer);
-   }
-   p.clips.RemoveAt(i);if(p.clips.Count==0)p.layers.Clear();if(p.clips.Count==0){Restore();return;}i=Math.Min(i,p.clips.Count-1);}
+   RemoveSpan(i);if(p.clips.Count==0){Restore();return;}i=Math.Min(i,p.clips.Count-1);}
   if(action=="Cut"){var right=c.Clone();right.transition="";right.start=c.end=c.start+t;p.clips.Insert(++i,right);}
   if(action=="Copy"){double from=Start(i+1);foreach(var l in p.layers)if(l.start>=from)l.start+=c.Length();var copy=c.Clone();copy.transition="";p.clips.Insert(++i,copy);}
   if(action=="Back"||action=="Forward"){int j=Math.Max(0,Math.Min(p.clips.Count-1,i+(action=="Back"?-1:1)));Reorder(i,j);i=j;}
@@ -251,6 +240,10 @@ partial class Editor{
   int moving=-1,drop=-1;double downX=0;R line=null;
   Action clearDrag=()=>{moving=drop=-1;lane.Cursor=Cursors.Hand;if(line!=null)lane.Children.Remove(line);line=null;};
   int trim=0;double baseTime=0,old=0,fixedScale=1;
+  lane.MouseRightButtonDown+=(s,e)=>{
+   var pt=e.GetPosition(lane);if(pt.Y<vY||pt.Y>=vY+2*rowH||pt.X/scale>=p.Total())return;
+   selected=null;Stop();Seek(pt.X/scale);var menu=MediaMenu(()=>ReplaceMedia(null),()=>Edit("Delete"));menu.PlacementTarget=lane;menu.IsOpen=true;e.Handled=true;
+  };
   lane.MouseLeftButtonDown+=(s,e)=>{
    if(p.clips.Count==0)return;var pt=e.GetPosition(lane);double t=pt.X/scale;
    trim=0;selected=null;OverlaySettings();
