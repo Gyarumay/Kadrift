@@ -1,0 +1,1048 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Kadrift 7.1   /   Видеомонтаж" Background="#0D0913" Foreground="#F0EBF8" FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Ideal" MinWidth="1030" MinHeight="685" Width="1400" Height="870" WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True">
+<Window.Resources>
+<LinearGradientBrush x:Key="Accent" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#C8A6FF" Offset="0"/><GradientStop Color="#AB82FA" Offset="1"/></LinearGradientBrush>
+<Style TargetType="Button">
+<Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="#332940"/><Setter Property="Foreground" Value="#EDE7F7"/><Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="2,0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Focusable" Value="False"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Name="B" Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#D7B0FF"/><Setter TargetName="B" Property="Opacity" Value=".86"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value=".45"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".4"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="ico" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="15"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="7,5"/></Style>
+<Style x:Key="bar" TargetType="Border"><Setter Property="Background" Value="#241C32"/><Setter Property="Height" Value="31"/><Setter Property="Padding" Value="12,0"/><Setter Property="TextElement.FontWeight" Value="SemiBold"/></Style>
+<Style x:Key="hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#B1A6C0"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+<Style TargetType="Slider"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Height="20">
+<Border Height="2" Background="#514461" CornerRadius="1"/>
+<Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="#9961F7" Height="2"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb Width="10" Height="10"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="#E4CBFF"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="{x:Type ScrollBar}">
+<Setter Property="Background" Value="#191221"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type ScrollBar}">
+<Border Background="{TemplateBinding Background}" Padding="2"><Track x:Name="PART_Track" IsDirectionReversed="True">
+<Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#5B486A" CornerRadius="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+</Track></Border>
+<ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter>
+<Style.Triggers><Trigger Property="Orientation" Value="Vertical"><Setter Property="Width" Value="10"/></Trigger><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Height" Value="10"/></Trigger></Style.Triggers>
+</Style>
+</Window.Resources>
+<Grid><Grid.RowDefinitions><RowDefinition Height="80"/><RowDefinition Height="*" MinHeight="245"/><RowDefinition Height="5"/><RowDefinition Height="282" MinHeight="210"/><RowDefinition Height="23"/></Grid.RowDefinitions>
+<StackPanel><Border Height="43" Padding="12,7"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#271738" Offset="0"/><GradientStop Color="#191323" Offset=".33"/><GradientStop Color="#191323" Offset=".72"/><GradientStop Color="#241535" Offset="1"/></LinearGradientBrush></Border.Background><DockPanel>
+<StackPanel Orientation="Horizontal"><Canvas Width="25" Height="25" VerticalAlignment="Center"><Path Fill="#D8BCFF" Data="M1,2 L7,2 7,22 1,25 Z"/><Path Fill="#B079FF" Data="M9,11 L17,2 25,2 14,14 9,17 Z"/><Path Fill="#E68BFA" Data="M10,19 L15,15 24,24 15,24 Z"/></Canvas>
+<TextBlock Text="Kadrift" Foreground="#F6ECFF" FontSize="18" FontWeight="SemiBold" Margin="8,0,18,0" VerticalAlignment="Center"/>
+<Button Name="New" Style="{StaticResource ico}" Content="&#xE7C3;" ToolTip="Новый проект   Ctrl+N"/>
+<Button Name="Open" Style="{StaticResource ico}" Content="&#xE8E5;" ToolTip="Открыть проект   Ctrl+O"/>
+<Button Name="Save" Style="{StaticResource ico}" Content="&#xE74E;" ToolTip="Сохранить проект   Ctrl+S"/>
+<Border Width="1" Background="#493853" Margin="9,4"/>
+<Button Name="Undo" Style="{StaticResource ico}" Content="&#xE7A7;" ToolTip="Отменить   Ctrl+Z"/>
+<Button Name="Redo" Style="{StaticResource ico}" Content="&#xE7A6;" ToolTip="Повторить   Ctrl+Y"/>
+<Border Width="1" Background="#43344F" Margin="9,4"/>
+<Button Name="Wide" Content="Видео   16:9" ToolTip="Обычное видео" Padding="10,4"/>
+<Button Name="Shorts" Content="Shorts   9:16" ToolTip="Shorts" Padding="10,4"/>
+</StackPanel>
+<StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+<Button Name="Help" Style="{StaticResource ico}" Content="&#xE897;" ToolTip="Горячие клавиши   F1"/>
+<Button Name="Fps" Content="60 fps" ToolTip="Переключить 30 / 60 кадров в секунду"/><Button Name="Quality" Content="1080 × 1920   ▾" ToolTip="Переключить разрешение" Margin="8,0"/>
+<Button Name="Export" Background="{StaticResource Accent}" Foreground="#1B0D31" FontWeight="SemiBold" Padding="16,4" Content="Экспорт   ↗" ToolTip="Экспорт MP4    Ctrl+E"/></StackPanel>
+<TextBlock Name="Title" VerticalAlignment="Center" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#DED3EF"/></DockPanel></Border>
+<Grid Name="Pages" Height="37" Background="#221B2F">
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="8,4"><Button Name="PoolSwitch" ToolTip="Показать или скрыть медиатеку" Padding="10,4" Margin="1,0" Background="Transparent" ><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE8B7;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Медиатека" VerticalAlignment="Center"/></StackPanel></Button><Button Name="SourceSwitch" ToolTip="Показать или скрыть исходник    F3" Padding="10,4" Margin="1,0" Background="Transparent" ><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE7F4;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Исходник" VerticalAlignment="Center"/></StackPanel></Button></StackPanel>
+<StackPanel HorizontalAlignment="Center" Orientation="Horizontal"><Button Name="PageEdit" ToolTip="Монтаж    F5" Padding="12,7" Margin="1,0" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE8B1;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Монтаж" VerticalAlignment="Center"/></StackPanel></Button><Button Name="PageMotion" ToolTip="Анимация    F6" Padding="12,7" Margin="1,0" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE9D9;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Анимация" VerticalAlignment="Center"/></StackPanel></Button><Button Name="PageColor" ToolTip="Цвет и эффекты    F7" Padding="12,7" Margin="1,0" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE790;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Цвет и FX" VerticalAlignment="Center"/></StackPanel></Button><Button Name="PageSound" ToolTip="Звук    F8" Padding="12,7" Margin="1,0" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE995;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Звук" VerticalAlignment="Center"/></StackPanel></Button></StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,4"><Button Name="InspectorSwitch" ToolTip="Инспектор" Padding="10,4" Margin="1,0" Background="Transparent" ><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Text="&#xE9E9;" VerticalAlignment="Center"/><TextBlock Margin="7,0,0,0" Text="Инспектор" VerticalAlignment="Center"/></StackPanel></Button><Border Width="1" Background="#44374F" Margin="7,6"/><Button Name="DockReset" Style="{StaticResource ico}" Content="&#xE777;" ToolTip="Сбросить расположение панелей"/></StackPanel>
+</Grid></StackPanel>
+<Grid Name="Workspace" Grid.Row="1" ClipToBounds="True" Margin="0,3,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="218" MinWidth="175"/><ColumnDefinition Width="4"/><ColumnDefinition Width="1.55*" MinWidth="300"/><ColumnDefinition Width="4"/><ColumnDefinition Width="*" MinWidth="193"/><ColumnDefinition Width="4"/><ColumnDefinition Width="310" MinWidth="245"/></Grid.ColumnDefinitions>
+<DockPanel Name="PoolPane" ClipToBounds="True" Background="#181321">
+<Border Style="{StaticResource bar}" DockPanel.Dock="Top"><DockPanel>
+<TextBlock Text="Проект" VerticalAlignment="Center"/><TextBlock Name="Count" Foreground="#D1ACFF" Margin="6,0" VerticalAlignment="Center"/>
+<StackPanel HorizontalAlignment="Right" Orientation="Horizontal"><Button Name="ListSwitch" Style="{StaticResource ico}" Content="&#xE8FD;" ToolTip="Компактный список / миниатюры"/><Button Name="BinOnly" Style="{StaticResource ico}" Content="&#xE8E5;" ToolTip="Добавить в медиатеку без вставки на таймлайн"/></StackPanel></DockPanel></Border>
+<Border DockPanel.Dock="Top" Background="#110D1A" CornerRadius="3" Margin="9,9,9,7" Padding="7,5">
+<DockPanel><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#B7A6CC" VerticalAlignment="Center"/>
+<Button Name="ClearSearch" DockPanel.Dock="Right" Padding="1,0" Background="Transparent" Content="×" ToolTip="Очистить"/>
+<Grid Margin="7,0,0,0"><TextBlock Name="Placeholder" Text="Поиск по имени" Foreground="#AA99C1" IsHitTestVisible="False"/>
+<TextBox Name="Search" Foreground="White" Background="Transparent" CaretBrush="White" BorderThickness="0"/></Grid></DockPanel></Border>
+<UniformGrid Columns="4" DockPanel.Dock="Top" Margin="7,0,7,9"><Button Name="Filter0" Content="Все" Padding="0,4" FontSize="11" Margin="1,0"/><Button Name="Filter1" Content="Видео" Padding="0,4" FontSize="11" Margin="1,0"/><Button Name="Filter2" Content="Фото" Padding="0,4" FontSize="11" Margin="1,0"/><Button Name="Filter3" Content="Звук" Padding="0,4" FontSize="11" Margin="1,0"/></UniformGrid>
+<StackPanel DockPanel.Dock="Bottom" Margin="7,6,7,8"><Button Name="Import" Content="＋   На таймлайн" Background="#533087" Foreground="#F2E7FF" ToolTip="Выбрать файлы и поставить подряд    Ctrl+I" Padding="3,6" Margin="2,0,2,5"/>
+<Button Name="Library" Content="♫    Фонотека   ·   168" Padding="2,5" Background="#39284D"/></StackPanel>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Bin" Margin="8,0,7,0"/></ScrollViewer></DockPanel>
+<GridSplitter Name="PoolSplit" Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+<DockPanel Name="SourcePane" ClipToBounds="True" Grid.Column="2" Background="#0C0911">
+<Border Style="{StaticResource bar}" DockPanel.Dock="Top"><DockPanel><TextBlock VerticalAlignment="Center" Text="Исходник"/><TextBlock Name="Meta" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource hint}"/></DockPanel></Border>
+<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#231B30" Height="27" HorizontalAlignment="Center">
+<Button Name="Game" Content="1  Кадр" Padding="7,3" ToolTip="Основной кадр   1"/>
+<Button Name="Model" Content="2  Модель" Padding="7,3" ToolTip="Верхний кадр   2     •     Shift + протяжка выделяет модель"/>
+<Button Name="Isolate" Content="Соло" Padding="7,3" ToolTip="Скрыть вторую рамку на исходнике   S"/>
+<Button Name="Center" Content="В центр" Padding="7,3" ToolTip="Поставить активную рамку в центр"/>
+</StackPanel>
+<StackPanel DockPanel.Dock="Bottom" Background="#211A2B">
+<DockPanel><TextBlock DockPanel.Dock="Right" Name="SourceTime" FontFamily="Consolas" Foreground="#C4A8FF" FontSize="11" Margin="0,6,12,0"/><Slider Name="Scrub" Margin="12,3,12,0" IsMoveToPointEnabled="True"/></DockPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,1,0,5">
+<Button Name="In" Content="I" Padding="7,4" ToolTip="Начало выделения"/><Button Name="Out" Content="O" Padding="7,4" ToolTip="Конец выделения"/>
+<Button Name="SrcPlay" Content="&#xE768;" Style="{StaticResource ico}" ToolTip="Проиграть исходник   J"/>
+<TextBlock Name="Range" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center" Margin="4,0"/>
+<Button Name="Add" Content="＋" Background="#593089" ToolTip="Добавить выделение   Enter"/></StackPanel></StackPanel>
+<Grid Margin="8" Name="SourceArea"><StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="36" Foreground="#737584" Text="&#xE8B7;" HorizontalAlignment="Center"/><TextBlock Margin="0,15,0,6" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center" Text="Перетащите видео сюда"/><TextBlock Style="{StaticResource hint}" Text="или откройте файл через медиатеку" HorizontalAlignment="Center"/></StackPanel>
+<Grid Name="SourceBox" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden" Background="Black" Cursor="Cross" ClipToBounds="True"><Rectangle Name="Original"/><Canvas Name="Overlay"/></Grid></Grid>
+</DockPanel>
+<GridSplitter Name="SourceSplit" Grid.Column="3" HorizontalAlignment="Stretch" Background="Transparent"/>
+<DockPanel Grid.Column="4" Background="#0C0911">
+<Border Style="{StaticResource bar}" DockPanel.Dock="Top"><DockPanel><Button DockPanel.Dock="Right" Name="Big" Content="↗" FontSize="16" Padding="6,0" ToolTip="Скрыть или вернуть исходник   F3"/><TextBlock VerticalAlignment="Center" Text="Программа"/><TextBlock Margin="0,0,7,0" Name="FpsLabel" Text="9:16" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource hint}"/></DockPanel></Border>
+<StackPanel DockPanel.Dock="Bottom" Background="#211A2B">
+<DockPanel Margin="10,0"><TextBlock Name="Time" Foreground="#D2B2FF" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center"/><Slider Name="ProgramScrub" Margin="9,1,0,0" IsMoveToPointEnabled="True"/></DockPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,1,0,5">
+<Button Name="Home" Style="{StaticResource ico}" Content="&#xE892;" ToolTip="К началу"/>
+<Button Name="Prev" Style="{StaticResource ico}" Content="&#xE76B;" ToolTip="Предыдущий кадр"/>
+<Button Name="Play" Style="{StaticResource ico}" Content="&#xE768;" Background="#7640C5" ToolTip="Проиграть монтаж   Пробел"/>
+<Button Name="Next" Style="{StaticResource ico}" Content="&#xE76C;" ToolTip="Следующий кадр"/>
+<Button Name="Guides" Style="{StaticResource ico}" Content="&#xE91B;" ToolTip="Направляющие"/></StackPanel></StackPanel>
+<Grid Name="ProgramArea" Margin="5"><Grid Name="Portrait" Background="#07080A" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True"><Grid><Rectangle Name="Bottom"/><Rectangle Name="Top" VerticalAlignment="Top"/></Grid>
+<Border Name="Seam" Height="10" VerticalAlignment="Top" Background="Transparent" Cursor="SizeNS" ToolTip="Потяните границу для изменения высоты"><Border Height="2" Width="32" Background="#99FFFFFF"/></Border>
+<Canvas Name="Words" ClipToBounds="True"/><Image Name="BlendPreview" Stretch="Fill" IsHitTestVisible="False"/><Image Name="Inserts" Stretch="Fill" IsHitTestVisible="False"/>
+<Border Name="LayerGuide" HorizontalAlignment="Left" VerticalAlignment="Top" BorderBrush="#E6ADFF" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False"/><Border Name="Safe" Visibility="Collapsed" BorderBrush="#80FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+<TextBlock Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#494B56" FontSize="23" Text="9 : 16"/></Grid></Grid></DockPanel>
+<GridSplitter Name="InspectorSplit" Grid.Column="5" HorizontalAlignment="Stretch" Background="Transparent"/>
+<DockPanel Name="InspectorPane" Grid.Column="6" ClipToBounds="True" Background="#1A1424"><Border DockPanel.Dock="Top" Style="{StaticResource bar}"><DockPanel><TextBlock Text="Инспектор" VerticalAlignment="Center"/><Button DockPanel.Dock="Right" Name="Reset" Style="{StaticResource ico}" Content="&#xE72C;" ToolTip="Сбросить кадрирование и ключи движения"/><TextBlock Name="Target" Margin="8,0,0,0" Foreground="#C4ACED" VerticalAlignment="Center" FontWeight="Normal" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+<Grid DockPanel.Dock="Top" Background="#241C32" Height="33"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="0.7*"/><ColumnDefinition/><ColumnDefinition Width="1.65*"/></Grid.ColumnDefinitions><Button Grid.Column="0" Name="FrameTab" Content="Кадр" Margin="0" FontSize="12" Padding="0,5" BorderThickness="0,0,0,2" BorderBrush="Transparent"/><Button Grid.Column="1" Name="TypeTab" Content="Текст" Margin="0" FontSize="12" Padding="0,5" BorderThickness="0,0,0,2" BorderBrush="Transparent"/><Button Grid.Column="2" Name="FxTab" Content="FX" Margin="0" FontSize="12" Padding="0,5" BorderThickness="0,0,0,2" BorderBrush="Transparent"/><Button Grid.Column="3" Name="AudioTab" Content="Звук" Margin="0" FontSize="12" Padding="0,5" BorderThickness="0,0,0,2" BorderBrush="Transparent"/><Button Grid.Column="4" Name="JoinTab" Content="Переходы" ToolTip="Переходы   T" Margin="0" FontSize="11" Padding="0,5" BorderThickness="0,0,0,2" BorderBrush="Transparent"/></Grid>
+<ScrollViewer Name="Inspect" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="10,9">
+<StackPanel Name="JoinPanel" Visibility="Collapsed">
+<DockPanel><Button Name="LeftJoin" Content="‹" FontSize="17" Padding="9,1"/><Button DockPanel.Dock="Right" Name="RightJoin" Content="›" FontSize="17" Padding="9,1"/><TextBlock Name="JoinInfo" Foreground="#A79BFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+<TextBlock Name="JoinFiles" Style="{StaticResource hint}" TextTrimming="CharacterEllipsis" Margin="2,4"/>
+<StackPanel Name="Choices">
+<UniformGrid Name="Presets" Columns="2"/>
+<DockPanel Margin="2,6,2,3"><TextBlock Text="Длительность"/><TextBlock Name="Seconds" HorizontalAlignment="Right" Foreground="#AFA6FF"/></DockPanel>
+<Slider Name="LengthJoin" IsMoveToPointEnabled="True" Minimum="0.1" Maximum="2" Value="0.5" TickFrequency=".05" IsSnapToTickEnabled="True"/>
+<TextBlock Name="Actual" Style="{StaticResource hint}" Margin="2,4"/>
+<Button Name="PreviewJoin" Content="▶   Смотреть стык" Background="#7035C8" Margin="2,4"/>
+<Button Name="EveryJoin" Padding="3,5" Content="Применить ко всем стыкам"/>
+<TextBlock Style="{StaticResource hint}" Text="Для коротких клипов длительность ограничена. Звук плавно меняется вместе с кадром." Margin="2,7" TextWrapping="Wrap"/>
+</StackPanel></StackPanel>
+<StackPanel Name="TypePanel" Visibility="Collapsed">
+<TextBlock Text="Текстовый слой" Margin="0,2,0,7" Foreground="#D8ACFF" FontWeight="SemiBold"/>
+<TextBox Name="Caption" AcceptsReturn="True" TextWrapping="Wrap" Height="73" MaxLength="400" Padding="7" Foreground="White" Background="#100B19" BorderBrush="#514260" CaretBrush="White" VerticalScrollBarVisibility="Auto"/>
+<TextBlock Text="Введите текст и переместите его мышью в окне результата." Style="{StaticResource hint}" Margin="0,6,0,12"/>
+<TextBlock Name="FontLabel"/><Slider Name="FontSize" Minimum="24" Maximum="185" IsMoveToPointEnabled="True" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,6"/>
+<TextBlock Name="AngleLabel"/><Slider Name="Angle" Minimum="-180" Maximum="180" IsMoveToPointEnabled="True" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,6"/>
+<TextBlock Name="AlphaLabel"/><Slider Name="Alpha" Maximum="100" IsMoveToPointEnabled="True" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,8"/>
+<UniformGrid Columns="2"><Button Name="Color"/><Button Name="Plate"/></UniformGrid>
+<Button Name="Fade" Margin="2,6"/><UniformGrid Columns="2"><Button Name="TitleCenter" Content="В центр"/><Button Name="ClearText" Content="Очистить"/></UniformGrid>
+</StackPanel>
+<StackPanel Name="FramePanel">
+<StackPanel Name="InsertSettings" Visibility="Collapsed" Background="#252030" Margin="0,0,0,9">
+<TextBlock Name="InsertTitle" TextTrimming="CharacterEllipsis" Margin="6" Foreground="#EDCDFF"/>
+<StackPanel Name="InsertParams" Margin="6,0"/>
+<UniformGrid Columns="2" Margin="2,6"><Button Name="RemoveLayer" Content="Удалить"/><Button Name="ExitLayer" Content="К V1"/></UniformGrid></StackPanel>
+<TextBlock Text="Кадрирование" FontWeight="SemiBold" Foreground="#E0E5EC" Margin="2,0,2,7"/>
+<UniformGrid Columns="2" Margin="0,0,0,5"><Button Name="Contain" Content="Вписать" ToolTip="Сохранить кадр целиком с полями"/><Button Name="Cover" Content="Заполнить" ToolTip="Убрать поля и разрешить движение рамки"/></UniformGrid>
+<UniformGrid Columns="2"><Button Name="SplitView" Content="Два окна"/><Button Name="Solo" Content="Один кадр"/></UniformGrid>
+<Button Name="Preset" Content="Модель слева внизу" Margin="2,6,2,0" ToolTip="Начальное положение для стрима с моделью в левом нижнем углу"/>
+<StackPanel Name="Controls"/>
+<Border Margin="0,10,0,2" Padding="8" Background="#130F1C" CornerRadius="3"><StackPanel>
+<TextBlock Name="AnimTitle" Foreground="#FFCF80" Margin="3,0,0,7"/>
+<DockPanel><Button Name="Before" Content="‹" ToolTip="Предыдущий ключ"/><Button Name="After" DockPanel.Dock="Right" Content="›" ToolTip="Следующий ключ"/><Button Name="Key" ToolTip="Создать или удалить ключ в этой точке   K"/></DockPanel>
+<UniformGrid Columns="2" Margin="0,5,0,0"><Button Name="Ease" Padding="2,5" ToolTip="Интерполяция движения для обеих рамок"/><Button Name="ClearKeys" Padding="2,5" Content="Очистить" ToolTip="Удалить ключи выбранной рамки и сохранить текущее положение"/></UniformGrid>
+</StackPanel></Border>
+<StackPanel Name="GraphTools" Margin="1,8,1,0">
+<DockPanel><TextBlock Text="График движения" FontWeight="SemiBold"/><TextBlock Name="GraphVal" Foreground="#D8B4FF" HorizontalAlignment="Right" FontFamily="Consolas"/></DockPanel>
+<UniformGrid Columns="3" Margin="0,7,0,5"><Button Name="Axis0" Content="Масштаб" Padding="1,3"/><Button Name="Axis1" Content="X" Padding="1,3"/><Button Name="Axis2" Content="Y" Padding="1,3"/></UniformGrid>
+<Canvas Name="Graph" Background="#100D17" Height="108" ClipToBounds="True" ToolTip="Двойной щелчок добавит ключ. Тяните ромб, чтобы изменить время и значение."/>
+<TextBlock Margin="2,5" Style="{StaticResource hint}" Text="Двойной щелчок добавит ключ. Тяните ромб для изменения значения и времени."/>
+</StackPanel>
+</StackPanel>
+<StackPanel Name="AudioPanel" Visibility="Collapsed">
+<Button Name="Stream" ToolTip="Нажимайте для смены звуковой дорожки клипа"/>
+<StackPanel Name="Mixer"/><StackPanel Name="Master"/>
+<UniformGrid Columns="2" Margin="0,6"><Button Name="MuteVoice" Padding="2,6"/><Button Name="MuteMusic" Padding="2,6"/></UniformGrid>
+<Button Name="BrowseMusic" Background="#573282" Content="♫   Фонотека CC0"/>
+<TextBlock Text="Автоматизация громкости" Foreground="#F6C785" FontWeight="SemiBold" Margin="0,12,0,6"/>
+<DockPanel><Button Name="PrevGain" Content="‹"/><Button DockPanel.Dock="Right" Name="NextGain" Content="›"/><Button Name="MixPoint" ToolTip="Ключ громкости для обеих дорожек этого клипа   G"/></DockPanel>
+<Canvas Name="GainPlot" Background="#120D1B" Height="70" Margin="2,6,2,1" ClipToBounds="True" Cursor="Hand" ToolTip="A1 — мятная, A2 — сиреневая. Щёлкните для перехода по клипу."/>
+<StackPanel Name="Gains" Margin="0,5"/><Button Name="Smooth"/>
+<TextBlock Style="{StaticResource hint}" Margin="0,6" Text="Поставьте ключ, перейдите по шкале и измените усиление в дБ. Проценты выше задают базовый уровень."/>
+<TextBlock Text="A1    Исходник" Foreground="#6ADFBF" FontWeight="SemiBold" Margin="0,9,0,6"/>
+<Button Name="VoicePreset" Content="Пресет   /   Речь поверх фона" Background="#29534D"/>
+<StackPanel Name="Channel"/><Button Name="Compress" Margin="2,4"/><Button Name="HighPass"/><Button Name="Denoise" Margin="2,4"/>
+<TextBlock Text="A2    Музыка" Foreground="#6ADFBF" FontWeight="SemiBold" Margin="0,12,0,6"/>
+<Button Name="Track" Content="＋  Фоновый трек" Margin="0,4"/><Button Name="RemoveMusic" Content="Убрать трек"/>
+<StackPanel Name="MusicFx"/><Button Name="Duck" Margin="2,5" ToolTip="Снижает громкость музыки по сигналу исходной дорожки"/>
+<Button Name="TestAudio" Content="Проверить выход Windows" Margin="2,8,2,4"/><Button Name="SoundReset" Content="Сбросить микшер"/>
+<TextBlock Style="{StaticResource hint}" Margin="0,8" Text="Лимитер включён. A1 и её обработка задаются для клипа. Базовая громкость A2 и мастер действуют на весь проект."/>
+</StackPanel>
+<StackPanel Name="FxPanel" Visibility="Collapsed"><TextBlock Text="Коррекция цвета" FontWeight="SemiBold" Margin="2,0,2,6"/>
+<StackPanel Name="GradeRows"/><UniformGrid Columns="2" Margin="0,5,0,10"><Button Name="ColorKey" Padding="3,5" Content="◇   Ключ цвета" ToolTip="Яркость, контраст и насыщенность   F"/><Button Name="FxReset" Content="Сбросить FX"/></UniformGrid><Border Background="#251D32" CornerRadius="5" Padding="8" Margin="0,0,0,9"><StackPanel>
+<TextBlock Name="CutLabel" Foreground="#7FE3C0" FontWeight="SemiBold" Margin="2,1,2,7"/>
+<UniformGrid Columns="2"><Button Name="Green" Content="Зелёный" Padding="3,5"/><Button Name="Eye" Content="Пипетка" Padding="3,5"/></UniformGrid>
+<StackPanel Name="KeyParams"/>
+<UniformGrid Columns="2"><Button Name="Outline" Content="Обвести" Padding="3,5"/><Button Name="EndMask" Content="Готово" Padding="3,5"/></UniformGrid>
+<UniformGrid Columns="2" Margin="0,5,0,0"><Button Name="PointUndo" Content="− Точка" Padding="3,5"/><Button Name="NoCut" Content="Без маски" Padding="3,5"/></UniformGrid>
+<TextBlock Style="{StaticResource hint}" Text="Обведите модель точками на исходнике. Под ней будет виден основной кадр." Margin="2,6,2,1"/>
+</StackPanel></Border>
+<UniformGrid Columns="2" Margin="0,1,0,5"><Button Name="AE" Content="В AE  ↗" ToolTip="Передать клип и выбрать плагин в After Effects"/><Button Name="ReturnAE" Content="Из AE" ToolTip="Вернуть готовый рендер в дорожку вставок"/></UniformGrid>
+<UniformGrid Columns="2" Margin="0,4,0,5"><Button Name="Film" Padding="2,5" Margin="2"/><Button Name="Invert" Padding="2,5" Margin="2"/><Button Name="Edges" Padding="2,5" Margin="2"/><Button Name="Pixel" Padding="2,5" Margin="2"/><Button Name="Glow" Padding="2,5" Margin="2"/><Button Name="Grain" Padding="2,5" Margin="2"/></UniformGrid>
+
+<TextBlock Text="Движение" Foreground="#F6C785" FontWeight="SemiBold" Margin="0,2,0,6"/>
+<Button Name="Punch" Content="Быстрый зум  ×1,35" Background="#573282"/>
+<TextBlock Style="{StaticResource hint}" Text="Три ключа для выбранной рамки за 0,45 с. Заменяет её ключи в этом интервале." Margin="0,6,0,12"/>
+<TextBlock Text="Цвет и детали клипа" Foreground="#E5BAFF" FontWeight="SemiBold" Margin="0,6"/>
+<UniformGrid Columns="2"><Button Name="Vignette" Padding="3,6"/><Button Name="Flip" Padding="3,6"/></UniformGrid>
+<Button Name="Mono" Content="Чёрно-белый" Margin="2,5"/>
+
+<DockPanel Margin="2,7"><Button DockPanel.Dock="Right" Name="FxEase" Padding="6,5" ToolTip="Меняет кривую для движения и цвета клипа"/><Viewbox Height="40"><Canvas Width="180" Height="44" Background="#100D17"><Polyline Name="Curve" Stroke="#C791FF" StrokeThickness="3"/></Canvas></Viewbox></DockPanel>
+<TextBlock Style="{StaticResource hint}" Text="Кривая движения и цвета общая для клипа. Создайте ключ, смените время и настройте цвет." Margin="0,3,0,7"/>
+
+</StackPanel>
+</StackPanel></ScrollViewer></DockPanel>
+</Grid>
+<GridSplitter Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="#362945" ToolTip="Тяните для изменения высоты таймлайна" ResizeDirection="Rows"/>
+<DockPanel Name="TimelineDock" ClipToBounds="True" Grid.Row="3" Background="#16101E"><Border DockPanel.Dock="Top" Style="{StaticResource bar}" Height="39" Padding="9,4"><DockPanel>
+<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+<Grid><TextBlock Name="HeadTime" Cursor="IBeam" ToolTip="Нажмите для перехода по таймкоду" FontFamily="Consolas" Foreground="#D0ABFF" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,9,0"/><TextBox Name="GoTime" Visibility="Collapsed" FontFamily="Consolas" FontSize="14" Width="100" MaxLength="14" Foreground="White" Background="#180F24" CaretBrush="White" BorderBrush="#B680FF" BorderThickness="1" Padding="2" VerticalAlignment="Center"/></Grid>
+<Button Name="Expand" Style="{StaticResource ico}" Content="&#xE740;" ToolTip="Высота таймлайна    F2"/><Border Width="1" Background="#44374F" Margin="7,6"/><Button Name="Pointer" Style="{StaticResource ico}" ToolTip="Выделение и перестановка клипов    V"><Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M2,0 L13,10 8,10 11,15 8,16 5,11 2,14 Z"/></Button><Button Name="Blade" Style="{StaticResource ico}" Content="&#xE8C6;" ToolTip="Лезвие    B    Разрезать щелчком по V1"/><Button Name="Magnet" Style="{StaticResource ico}" Content="&#xE71B;" ToolTip="Привязка к стыкам и маркерам    N"/><Button Name="AddMark" Style="{StaticResource ico}" Content="&#xE7C1;" ToolTip="Поставить или убрать маркер    M"/><Border Width="1" Background="#44374F" Margin="7,6"/><Button Name="Cut" Content="Разрезать" ToolTip="Разрезать у курсора    Ctrl+B"/>
+<Button Name="Ripple" Content="Врезать" ToolTip="Вставить диапазон со сдвигом на V1    Insert"/>
+<Button Name="Layer" Content="＋  Вставка" Background="#503370" ToolTip="Поверх V1 с позиции курсора    Ctrl+L"/>
+<Button Name="Transitions" Content="Переходы" ToolTip="Настроить переход    T"/><Border Width="1" Background="#44374F" Margin="7,6"/><Button Name="Delete" Style="{StaticResource ico}" Content="&#xE74D;" ToolTip="Удалить    Delete"/><Button Name="Copy" Style="{StaticResource ico}" Content="&#xE8C8;" ToolTip="Дублировать    Ctrl+D"/><Button Name="Back" Style="{StaticResource ico}" Content="&#xE72B;" ToolTip="Сдвинуть влево"/><Button Name="Forward" Style="{StaticResource ico}" Content="&#xE72A;" ToolTip="Сдвинуть вправо"/></StackPanel>
+<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+<Button Name="Fit" Padding="6,4" Content="Вписать"/><Button Name="ZoomOut" Content="−" Background="Transparent" Padding="4"/><Slider Width="69" Name="Zoom" Minimum="1" Maximum="64" Value="1" IsMoveToPointEnabled="True"/><Button Name="ZoomIn" Content="＋" Background="Transparent" Padding="4"/></StackPanel></DockPanel></Border>
+<Grid Name="WideGraph" Background="#191323" Height="116" Visibility="Collapsed" DockPanel.Dock="Top">
+<Grid.ColumnDefinitions><ColumnDefinition Width="148"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<StackPanel Margin="9,5,8,2">
+<DockPanel><TextBlock Text="Движение" FontWeight="SemiBold"/><TextBlock Name="CurveNumber" Foreground="#D9B4FF" HorizontalAlignment="Right" FontFamily="Consolas"/></DockPanel>
+<TextBlock Name="CurveTarget" Margin="0,3" FontSize="11" Foreground="#97A8BF" TextTrimming="CharacterEllipsis"/>
+<Button Name="Wide0" Content="Масштаб" Padding="1,3" Margin="0,2"/>
+<UniformGrid Columns="2"><Button Name="Wide1" Content="Центр X" Padding="1,3" Margin="0,1,1,1"/><Button Name="Wide2" Content="Центр Y" Margin="1,1,0,1" Padding="1,3"/></UniformGrid>
+<Button Name="CurvePoint" Background="#33293D" Padding="1,3" Margin="0,1" Content="◇    Ключ    K"/>
+</StackPanel>
+<Grid Name="CurveDock" Grid.Column="1" Margin="0,1,8,4"/>
+</Grid>
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="148"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Canvas Name="Labels" Background="#21192D"/>
+<StackPanel Orientation="Horizontal" VerticalAlignment="Top" Height="24"><Button Name="AddTrack" Content="+V" Padding="5,1" ToolTip="Добавить дорожку"/><Button Name="LessTrack" Content="−V" Padding="5,1" ToolTip="Убрать пустую дорожку"/><TextBlock Name="Duration" FontFamily="Consolas" Foreground="#BEC5D2" FontSize="11" VerticalAlignment="Center" Margin="5,1,0,0"/></StackPanel><ScrollViewer Name="Scroll" Grid.Column="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled" CanContentScroll="False"><Canvas Name="Lane" Background="#110E18" ClipToBounds="True"/></ScrollViewer></Grid></DockPanel>
+<Border Grid.Row="4" Background="#211A2C" Padding="13,0"><DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#A9AEB9" VerticalAlignment="Center" Text="F1   Справка      •      KADRIFT   7.1"/><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,18,0" VerticalAlignment="Center"><TextBlock Text="OUT" Foreground="#AEB1BE" FontSize="11" Margin="0,0,7,0"/><Grid Width="87" Height="6" Background="#0D0913"><Rectangle Name="Signal" Fill="#62DDB8" HorizontalAlignment="Left" Width="0"/></Grid><TextBlock Name="Level" Text="−∞ dB" Foreground="#B4E9DE" FontFamily="Consolas" Width="56" Margin="7,0,0,0"/></StackPanel><TextBlock Name="Status" VerticalAlignment="Center" Foreground="#C7BBD8" FontSize="12" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+<Border Name="Welcome" Margin="0,-37,0,0" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed">
+<Border.Background><RadialGradientBrush Center="0.5,0.42" GradientOrigin="0.5,0.42" RadiusX="0.63" RadiusY="0.81"><GradientStop Color="#302044" Offset="0"/><GradientStop Color="#181122" Offset=".65"/><GradientStop Color="#100C17" Offset="1"/></RadialGradientBrush></Border.Background>
+<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+<TextBlock Text="Новый проект" FontWeight="SemiBold" HorizontalAlignment="Center" FontSize="29"/>
+<TextBlock Text="Выберите формат видео или перетащите файлы в окно" FontSize="14" HorizontalAlignment="Center" Foreground="#BFB1D4" Margin="0,7,0,24"/>
+<StackPanel Orientation="Horizontal"><Button Name="StartWide" Padding="0" Margin="9,0" Background="#261B37" BorderBrush="#55406C" BorderThickness="1">
+ <StackPanel Width="350"><Viewbox><Grid Width="640" Height="288"><Canvas Width="640" Height="288" ClipToBounds="True"><Canvas.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#31185E" Offset="0"/><GradientStop Color="#9551BB" Offset="0.31"/><GradientStop Color="#FA85B3" Offset="0.52"/><GradientStop Color="#FFC59C" Offset="0.65"/></LinearGradientBrush></Canvas.Background><Ellipse Fill="#A9FFFFFF" Canvas.Left="137" Canvas.Top="74" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="261" Canvas.Top="17" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="460" Canvas.Top="62" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="214" Canvas.Top="14" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="29" Canvas.Top="51" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="622" Canvas.Top="2" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="272" Canvas.Top="31" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="325" Canvas.Top="5" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="26" Canvas.Top="85" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="390" Canvas.Top="89" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="432" Canvas.Top="5" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="448" Canvas.Top="65" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="353" Canvas.Top="31" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="470" Canvas.Top="39" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="426" Canvas.Top="73" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="190" Canvas.Top="82" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="123" Canvas.Top="44" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="519" Canvas.Top="87" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="310" Canvas.Top="38" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="517" Canvas.Top="52" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="491" Canvas.Top="33" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="424" Canvas.Top="87" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="375" Canvas.Top="72" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="88" Canvas.Top="58" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="167" Canvas.Top="68" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="379" Canvas.Top="64" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="480" Canvas.Top="7" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="629" Canvas.Top="77" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="174" Canvas.Top="23" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="12" Canvas.Top="27" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="414" Canvas.Top="67" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="591" Canvas.Top="47" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="275" Canvas.Top="86" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="392" Canvas.Top="67" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="531" Canvas.Top="73" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="436" Canvas.Top="9" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="373" Canvas.Top="74" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="516" Canvas.Top="54" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="365" Canvas.Top="55" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="1" Canvas.Top="70" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="469" Canvas.Top="78" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="235" Canvas.Top="83" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="563" Canvas.Top="76" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="93" Canvas.Top="72" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="33" Canvas.Top="88" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="85" Canvas.Top="4" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="14" Canvas.Top="37" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="275" Canvas.Top="16" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="352" Canvas.Top="39" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="171" Canvas.Top="22" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="540" Canvas.Top="23" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="301" Canvas.Top="60" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#FFE5AC" Opacity="0.045" Width="168" Height="168" Canvas.Left="346" Canvas.Top="35"/>
+<Ellipse Fill="#FFE5AC" Opacity="0.09" Width="134" Height="134" Canvas.Left="363" Canvas.Top="52"/>
+<Ellipse Fill="#FFE5AC" Opacity="1" Width="96" Height="96" Canvas.Left="382" Canvas.Top="71"/>
+<Path Data="M508,145 l44,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M24,124 l79,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M351,138 l131,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M192,118 l43,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M259,150 l56,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M442,87 l58,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M18,135 l48,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M36,105 l87,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M518,139 l99,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M225,151 l87,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M228,152 l113,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M31,135 l116,-2 -18,3 30,1 -80,1z" Fill="#FFC59C" Opacity="0.22"/>
+<Path Data="M0,288 L0,146 4,150 8,147 12,153 16,152 20,154 24,152 28,158 32,156 36,158 40,163 44,164 48,164 52,168 56,166 60,162 64,159 68,165 72,155 76,156 80,159 84,155 88,162 92,157 96,166 100,167 104,173 108,173 112,177 116,182 120,179 124,183 128,175 132,179 136,175 140,177 144,174 148,165 152,169 156,169 160,165 164,159 168,159 172,156 176,155 180,148 184,147 188,144 192,139 196,138 200,135 204,140 208,144 212,143 216,148 220,148 224,150 228,145 232,142 236,139 240,136 244,134 248,130 252,126 256,129 260,122 264,121 268,120 272,121 276,115 280,115 284,112 288,110 292,103 296,104 300,101 304,104 308,99 312,106 316,101 320,108 324,107 328,117 332,115 336,123 340,120 344,121 348,123 352,118 356,121 360,114 364,120 368,113 372,111 376,114 380,116 384,116 388,121 392,116 396,123 400,121 404,118 408,118 412,123 416,121 420,123 424,128 428,137 432,137 436,141 440,149 444,154 448,161 452,160 456,160 460,166 464,160 468,160 472,157 476,154 480,158 484,158 488,160 492,157 496,162 500,160 504,165 508,164 512,161 516,163 520,166 524,161 528,162 532,163 536,168 540,172 544,177 548,179 552,180 556,183 560,180 564,180 568,182 572,182 576,172 580,171 584,165 588,165 592,160 596,155 600,152 604,149 608,154 612,149 616,149 620,148 624,147 628,148 632,143 636,144 640,140 L640,288 Z" Fill="#A85794" Opacity="1"/>
+<Path Data="M0,288 L0,159 4,152 8,155 12,151 16,153 20,150 24,146 28,151 32,149 36,153 40,154 44,154 48,157 52,153 56,158 60,149 64,147 68,143 72,135 76,134 80,133 84,125 88,126 92,129 96,122 100,123 104,123 108,125 112,130 116,132 120,135 124,136 128,132 132,132 136,140 140,139 144,137 148,147 152,144 156,147 160,149 164,151 168,155 172,154 176,149 180,155 184,148 188,144 192,144 196,142 200,149 204,143 208,151 212,158 216,157 220,161 224,167 228,173 232,179 236,176 240,176 244,182 248,185 252,185 256,194 260,196 264,201 268,201 272,207 276,208 280,210 284,209 288,201 292,205 296,202 300,197 304,197 308,199 312,193 316,200 320,197 324,200 328,208 332,209 336,212 340,215 344,219 348,220 352,222 356,221 360,217 364,215 368,217 372,220 376,213 380,215 384,220 388,215 392,216 396,212 400,204 404,199 408,196 412,193 416,189 420,181 424,182 428,180 432,182 436,179 440,179 444,178 448,179 452,187 456,183 460,178 464,182 468,174 472,171 476,168 480,165 484,166 488,160 492,155 496,157 500,149 504,146 508,149 512,143 516,134 520,129 524,127 528,125 532,119 536,115 540,121 544,121 548,122 552,126 556,131 560,127 564,135 568,128 572,136 576,128 580,129 584,124 588,125 592,121 596,121 600,119 604,125 608,121 612,124 616,124 620,124 624,119 628,121 632,122 636,116 640,121 L640,288 Z" Fill="#703872" Opacity="1"/>
+<Path Data="M0,288 L0,145 4,143 8,147 12,148 16,146 20,141 24,146 28,148 32,151 36,159 40,167 44,165 48,174 52,185 56,188 60,185 64,187 68,192 72,193 76,192 80,192 84,194 88,193 92,200 96,197 100,200 104,202 108,203 112,207 116,203 120,209 124,206 128,209 132,208 136,205 140,209 144,216 148,217 152,222 156,224 160,228 164,233 168,234 172,244 176,240 180,237 184,234 188,238 192,232 196,229 200,229 204,229 208,225 212,227 216,223 220,218 224,218 228,222 232,221 236,217 240,214 244,216 248,213 252,212 256,214 260,210 264,217 268,219 272,217 276,223 280,215 284,218 288,220 292,211 296,210 300,207 304,200 308,193 312,187 316,189 320,188 324,181 328,182 332,184 336,176 340,181 344,179 348,178 352,176 356,171 360,176 364,172 368,174 372,172 376,180 380,179 384,185 388,185 392,184 396,182 400,180 404,182 408,178 412,177 416,175 420,168 424,164 428,168 432,165 436,169 440,166 444,173 448,176 452,170 456,175 460,181 464,175 468,181 472,178 476,184 480,182 484,191 488,188 492,193 496,203 500,199 504,200 508,206 512,203 516,202 520,198 524,200 528,192 532,190 536,191 540,189 544,187 548,188 552,198 556,197 560,202 564,205 568,207 572,200 576,203 580,206 584,210 588,207 592,208 596,207 600,212 604,215 608,214 612,210 616,215 620,211 624,209 628,203 632,200 636,194 640,186 L640,288 Z" Fill="#432665" Opacity="1"/><Rectangle Canvas.Top="197" Width="640" Height="91"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFC59C" Offset="0"/><GradientStop Color="#FA85B3" Offset="0.24"/><GradientStop Color="#703872" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle><Path Data="M637,248 l50,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M442,228 l110,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M275,221 l19,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M169,271 l66,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M595,215 l87,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M268,255 l77,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M166,214 l109,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M141,253 l56,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M317,248 l40,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M118,223 l101,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M312,205 l23,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M233,247 l51,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M504,209 l33,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M46,204 l86,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M23,224 l97,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M35,260 l100,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M541,275 l66,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M350,281 l45,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M120,275 l98,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M176,209 l38,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M409,226 l73,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M460,245 l106,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M172,226 l40,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M290,256 l80,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M593,246 l37,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M462,230 l52,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M508,272 l24,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M218,207 l15,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M15,197 l71,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M327,246 l84,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M294,222 l61,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M163,279 l29,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M31,198 l59,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M148,282 l79,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M58,269 l58,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M260,213 l20,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M473,280 l48,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M14,201 l78,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M62,264 l26,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M43,232 l109,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M120,252 l21,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M194,200 l73,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M133,232 l97,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M196,281 l67,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M399,239 l90,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M274,230 l92,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M248,228 l17,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M602,272 l32,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M358,251 l87,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M573,278 l76,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M62,242 l80,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M422,265 l35,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M549,251 l94,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M71,231 l105,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M625,206 l42,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M181,209 l29,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M60,223 l64,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M45,203 l91,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M93,262 l70,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M513,244 l22,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M320,202 l26,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M544,201 l66,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M131,247 l107,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M456,200 l104,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M537,231 l21,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M256,238 l20,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M309,201 l59,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M59,230 l50,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M133,230 l58,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M119,283 l48,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M96,251 l41,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M514,268 l36,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M338,240 l75,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M400,271 l71,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M107,213 l93,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M459,264 l81,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M595,286 l76,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M548,200 l47,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M160,222 l57,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M398,263 l51,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M99,249 l54,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M129,270 l18,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M44,235 l93,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M546,237 l63,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M305,237 l55,1 -8,1z" Fill="#703872" Opacity="0.3"/>
+<Path Data="M409,231 l57,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M421,263 l10,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M396,264 l19,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M409,237 l60,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M425,238 l14,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M406,254 l40,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M412,255 l57,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M394,245 l47,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M397,204 l13,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M420,264 l46,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M404,229 l54,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M410,270 l33,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M414,244 l29,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M427,256 l31,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M421,265 l20,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M398,200 l26,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M425,225 l18,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M400,211 l59,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M428,249 l13,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M423,209 l53,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M395,231 l23,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M393,230 l50,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M422,270 l51,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M393,207 l60,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M430,224 l63,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M421,219 l65,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M390,252 l47,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M420,244 l55,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M403,233 l22,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M420,273 l65,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M416,227 l38,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M423,243 l22,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M393,258 l62,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M415,229 l22,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M423,198 l59,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M421,245 l41,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M414,206 l49,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M426,262 l47,1 -12,2z" Fill="#FFE5AC" Opacity="0.65"/>
+<Path Data="M0,162 L4,163 L8,164 L12,165 L16,166 L20,167 L24,167 L28,167 L32,168 L36,168 L40,169 L44,170 L48,172 L52,174 L56,176 L60,178 L64,181 L68,183 L72,186 L76,189 L80,191 L84,193 L88,195 L92,197 L96,198 L100,199 L104,200 L108,200 L112,200 L116,199 L120,199 L124,199 L128,199 L132,199 L136,199 L140,200 L144,201 L148,202 L152,203 L156,205 L160,207 L164,209 L168,211 L172,213 L176,215 L180,217 L184,218 L188,219 L192,219 L196,219 L200,219 L204,218 L208,217 L212,216 L216,216 L220,215 L224,214 L228,213 L232,213 L236,213 L240,214 L244,215 L248,216 L252,217 L0,230z" Fill="#28174C" Opacity="1"/>
+<Path Data="M0,122 l-4.3,20.0 2.1,0 -4.8,21.6 14.0,0 -4.8,-21.6 2.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M4,85 l-8.5,39.0 4.2,0 -9.4,42.1 27.3,0 -9.4,-42.1 4.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M8,76 l-9.5,44.0 4.7,0 -10.6,47.5 30.8,0 -10.6,-47.5 4.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M12,133 l-3.5,16.0 1.7,0 -3.8,17.3 11.2,0 -3.8,-17.3 1.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M16,112 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M20,102 l-7.0,32.5 3.5,0 -7.8,35.1 22.8,0 -7.8,-35.1 3.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M24,66 l-10.9,50.5 5.4,0 -12.1,54.5 35.4,0 -12.1,-54.5 5.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M28,137 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M32,82 l-9.3,43.0 4.6,0 -10.3,46.4 30.1,0 -10.3,-46.4 4.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M36,128 l-4.3,20.0 2.1,0 -4.8,21.6 14.0,0 -4.8,-21.6 2.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M40,112 l-6.2,28.5 3.0,0 -6.8,30.8 19.9,0 -6.8,-30.8 3.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M44,94 l-8.2,38.0 4.1,0 -9.1,41.0 26.6,0 -9.1,-41.0 4.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M48,116 l-6.1,28.0 3.0,0 -6.7,30.2 19.6,0 -6.7,-30.2 3.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M52,99 l-8.1,37.5 4.0,0 -9.0,40.5 26.2,0 -9.0,-40.5 4.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M56,94 l-8.9,41.0 4.4,0 -9.8,44.3 28.7,0 -9.8,-44.3 4.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M60,104 l-8.0,37.0 3.9,0 -8.9,40.0 25.9,0 -8.9,-40.0 3.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M64,112 l-7.5,34.5 3.7,0 -8.3,37.3 24.2,0 -8.3,-37.3 3.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M68,137 l-5.0,23.0 2.5,0 -5.5,24.8 16.1,0 -5.5,-24.8 2.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M72,122 l-6.9,32.0 3.4,0 -7.7,34.6 22.4,0 -7.7,-34.6 3.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M76,136 l-5.7,26.5 2.8,0 -6.4,28.6 18.6,0 -6.4,-28.6 2.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M80,130 l-6.6,30.5 3.3,0 -7.3,32.9 21.4,0 -7.3,-32.9 3.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M84,136 l-6.2,28.5 3.0,0 -6.8,30.8 19.9,0 -6.8,-30.8 3.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M88,147 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M92,138 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M96,139 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M100,145 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M104,164 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M108,157 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M112,167 l-3.6,16.5 1.8,0 -4.0,17.8 11.6,0 -4.0,-17.8 1.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M116,176 l-2.5,11.5 1.2,0 -2.8,12.4 8.1,0 -2.8,-12.4 1.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M120,158 l-4.4,20.5 2.2,0 -4.9,22.1 14.3,0 -4.9,-22.1 2.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M124,163 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M128,157 l-4.5,21.0 2.2,0 -5.0,22.7 14.7,0 -5.0,-22.7 2.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M132,179 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M136,162 l-4.0,18.5 2.0,0 -4.4,20.0 13.0,0 -4.4,-20.0 2.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M140,180 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M144,179 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M148,167 l-3.8,17.5 1.9,0 -4.2,18.9 12.2,0 -4.2,-18.9 1.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M152,190 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M156,180 l-2.7,12.5 1.3,0 -3.0,13.5 8.8,0 -3.0,-13.5 1.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M160,176 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M164,183 l-2.8,13.0 1.4,0 -3.1,14.0 9.1,0 -3.1,-14.0 1.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M168,200 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M172,194 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M176,196 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M180,199 l-2.0,9.0 1.0,0 -2.2,9.7 6.3,0 -2.2,-9.7 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M184,204 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M188,199 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M192,200 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M196,211 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M200,210 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M204,210 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M208,210 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M212,206 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M216,208 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M220,206 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M224,207 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M228,206 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M232,205 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M236,207 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M240,208 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M244,210 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M248,211 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M252,212 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M640,162 L636,163 L632,164 L628,165 L624,166 L620,166 L616,166 L612,167 L608,167 L604,168 L600,168 L596,170 L592,171 L588,173 L584,175 L580,177 L576,179 L572,182 L568,185 L564,187 L560,190 L556,192 L552,194 L548,195 L544,197 L540,198 L536,198 L532,198 L528,198 L524,198 L520,198 L516,197 L512,197 L508,197 L504,198 L500,198 L496,199 L492,200 L488,202 L484,204 L480,206 L476,208 L472,210 L468,212 L464,214 L460,215 L456,216 L452,217 L448,218 L444,218 L440,218 L436,217 L432,216 L428,215 L424,215 L420,214 L416,213 L412,213 L408,213 L404,213 L400,213 L396,214 L392,215 L388,217 L384,218 L380,220 L376,221 L640,230z" Fill="#28174C" Opacity="1"/>
+<Path Data="M640,82 l-8.7,40.0 4.3,0 -9.6,43.2 28.0,0 -9.6,-43.2 4.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M636,112 l-5.5,25.5 2.7,0 -6.1,27.5 17.9,0 -6.1,-27.5 2.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M632,80 l-9.1,42.0 4.5,0 -10.1,45.4 29.4,0 -10.1,-45.4 4.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M628,116 l-5.3,24.5 2.6,0 -5.9,26.5 17.1,0 -5.9,-26.5 2.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M624,132 l-3.7,17.0 1.8,0 -4.1,18.4 11.9,0 -4.1,-18.4 1.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M620,115 l-5.5,25.5 2.7,0 -6.1,27.5 17.9,0 -6.1,-27.5 2.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M616,107 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M612,97 l-7.6,35.0 3.7,0 -8.4,37.8 24.5,0 -8.4,-37.8 3.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M608,124 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M604,79 l-9.6,44.5 4.7,0 -10.7,48.1 31.2,0 -10.7,-48.1 4.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M600,112 l-6.1,28.0 3.0,0 -6.7,30.2 19.6,0 -6.7,-30.2 3.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M596,103 l-7.3,33.5 3.6,0 -8.0,36.2 23.4,0 -8.0,-36.2 3.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M592,120 l-5.5,25.5 2.7,0 -6.1,27.5 17.9,0 -6.1,-27.5 2.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M588,100 l-7.9,36.5 3.9,0 -8.8,39.4 25.6,0 -8.8,-39.4 3.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M584,124 l-5.5,25.5 2.7,0 -6.1,27.5 17.9,0 -6.1,-27.5 2.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M580,116 l-6.6,30.5 3.3,0 -7.3,32.9 21.4,0 -7.3,-32.9 3.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M576,131 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M572,123 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M568,135 l-5.4,25.0 2.7,0 -6.0,27.0 17.5,0 -6.0,-27.0 2.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M564,127 l-6.5,30.0 3.2,0 -7.2,32.4 21.0,0 -7.2,-32.4 3.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M560,152 l-4.1,19.0 2.0,0 -4.6,20.5 13.3,0 -4.6,-20.5 2.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M556,135 l-6.2,28.5 3.0,0 -6.8,30.8 19.9,0 -6.8,-30.8 3.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M552,145 l-5.3,24.5 2.6,0 -5.9,26.5 17.1,0 -5.9,-26.5 2.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M548,146 l-5.3,24.5 2.6,0 -5.9,26.5 17.1,0 -5.9,-26.5 2.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M544,171 l-2.8,13.0 1.4,0 -3.1,14.0 9.1,0 -3.1,-14.0 1.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M540,175 l-2.5,11.5 1.2,0 -2.8,12.4 8.1,0 -2.8,-12.4 1.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M536,171 l-2.9,13.5 1.4,0 -3.2,14.6 9.5,0 -3.2,-14.6 1.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M532,168 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M528,172 l-2.8,13.0 1.4,0 -3.1,14.0 9.1,0 -3.1,-14.0 1.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M524,168 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M520,180 l-2.0,9.0 1.0,0 -2.2,9.7 6.3,0 -2.2,-9.7 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M516,176 l-2.3,10.5 1.1,0 -2.5,11.3 7.4,0 -2.5,-11.3 1.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M512,169 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M508,175 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M504,162 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M500,180 l-2.0,9.0 1.0,0 -2.2,9.7 6.3,0 -2.2,-9.7 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M496,169 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M492,162 l-4.1,19.0 2.0,0 -4.6,20.5 13.3,0 -4.6,-20.5 2.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M488,182 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M484,191 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M480,191 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M476,183 l-2.7,12.5 1.3,0 -3.0,13.5 8.8,0 -3.0,-13.5 1.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M472,181 l-3.1,14.5 1.5,0 -3.5,15.7 10.2,0 -3.5,-15.7 1.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M468,200 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M464,189 l-2.7,12.5 1.3,0 -3.0,13.5 8.8,0 -3.0,-13.5 1.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M460,200 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M456,194 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M452,199 l-2.0,9.0 1.0,0 -2.2,9.7 6.3,0 -2.2,-9.7 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M448,202 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M444,208 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M440,199 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M436,207 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M432,201 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M428,203 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M424,201 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M420,206 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M416,204 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M412,205 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M408,206 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M404,205 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M400,207 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M396,208 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M392,208 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M388,212 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M384,213 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M380,215 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M376,216 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#28174C" Opacity="1"/>
+<Path Data="M0,222 L4,224 L8,225 L12,226 L16,227 L20,228 L24,229 L28,230 L32,230 L36,231 L40,232 L44,234 L48,235 L52,237 L56,240 L60,242 L64,245 L68,248 L72,250 L76,253 L80,256 L84,258 L88,260 L92,262 L96,263 L100,264 L104,265 L108,265 L112,265 L116,265 L120,264 L124,264 L128,264 L132,264 L136,264 L140,265 L144,266 L148,267 L152,268 L156,270 L160,272 L164,274 L168,275 L172,277 L176,279 L180,280 L184,281 L188,282 L192,282 L196,282 L200,281 L204,280 L208,279 L0,316z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M0,150 l-7.8,36.0 3.8,0 -8.6,38.9 25.2,0 -8.6,-38.9 3.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M4,127 l-10.5,48.5 5.2,0 -11.6,52.4 34.0,0 -11.6,-52.4 5.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M8,133 l-10.0,46.0 4.9,0 -11.0,49.7 32.2,0 -11.0,-49.7 4.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M12,148 l-8.5,39.0 4.2,0 -9.4,42.1 27.3,0 -9.4,-42.1 4.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M16,183 l-4.8,22.0 2.3,0 -5.3,23.8 15.4,0 -5.3,-23.8 2.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M20,131 l-10.5,48.5 5.2,0 -11.6,52.4 34.0,0 -11.6,-52.4 5.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M24,149 l-8.7,40.0 4.3,0 -9.6,43.2 28.0,0 -9.6,-43.2 4.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M28,191 l-4.2,19.5 2.1,0 -4.7,21.1 13.7,0 -4.7,-21.1 2.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M32,187 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M36,167 l-6.9,32.0 3.4,0 -7.7,34.6 22.4,0 -7.7,-34.6 3.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M40,149 l-9.0,41.5 4.4,0 -10.0,44.8 29.1,0 -10.0,-44.8 4.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M44,191 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M48,196 l-4.2,19.5 2.1,0 -4.7,21.1 13.7,0 -4.7,-21.1 2.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M52,170 l-7.3,33.5 3.6,0 -8.0,36.2 23.4,0 -8.0,-36.2 3.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M56,196 l-4.8,22.0 2.3,0 -5.3,23.8 15.4,0 -5.3,-23.8 2.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M60,187 l-6.0,27.5 2.9,0 -6.6,29.7 19.2,0 -6.6,-29.7 2.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M64,183 l-6.7,31.0 3.3,0 -7.4,33.5 21.7,0 -7.4,-33.5 3.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M68,207 l-4.4,20.5 2.2,0 -4.9,22.1 14.3,0 -4.9,-22.1 2.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M72,196 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M76,191 l-6.7,31.0 3.3,0 -7.4,33.5 21.7,0 -7.4,-33.5 3.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M80,203 l-5.7,26.5 2.8,0 -6.4,28.6 18.6,0 -6.4,-28.6 2.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M84,227 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M88,207 l-5.7,26.5 2.8,0 -6.4,28.6 18.6,0 -6.4,-28.6 2.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M92,226 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M96,221 l-4.5,21.0 2.2,0 -5.0,22.7 14.7,0 -5.0,-22.7 2.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M100,243 l-2.3,10.5 1.1,0 -2.5,11.3 7.4,0 -2.5,-11.3 1.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M104,249 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M108,221 l-4.8,22.0 2.3,0 -5.3,23.8 15.4,0 -5.3,-23.8 2.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M112,237 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M116,241 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M120,249 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M124,233 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M128,232 l-3.5,16.0 1.7,0 -3.8,17.3 11.2,0 -3.8,-17.3 1.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M132,240 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M136,245 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M140,252 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M144,251 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M148,247 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M152,254 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M156,257 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M160,260 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M164,261 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M168,266 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M172,269 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M176,270 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M180,272 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M184,273 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M188,274 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M192,274 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M196,275 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M200,276 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M204,275 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M208,274 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M640,222 L636,223 L632,225 L628,226 L624,227 L620,228 L616,228 L612,229 L608,229 L604,230 L600,231 L596,232 L592,234 L588,236 L584,238 L580,240 L576,243 L572,246 L568,249 L564,251 L560,254 L556,256 L552,258 L548,260 L544,261 L540,262 L536,263 L532,263 L528,263 L524,263 L520,262 L516,262 L512,262 L508,262 L504,262 L500,263 L496,264 L492,265 L488,266 L484,268 L480,270 L476,272 L472,274 L468,276 L464,278 L460,279 L456,280 L452,281 L448,281 L444,281 L440,280 L436,280 L432,279 L428,278 L424,277 L420,276 L416,275 L640,316z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M640,168 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M636,139 l-9.1,42.0 4.5,0 -10.1,45.4 29.4,0 -10.1,-45.4 4.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M632,160 l-7.0,32.5 3.5,0 -7.8,35.1 22.8,0 -7.8,-35.1 3.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M628,162 l-6.9,32.0 3.4,0 -7.7,34.6 22.4,0 -7.7,-34.6 3.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M624,141 l-9.3,43.0 4.6,0 -10.3,46.4 30.1,0 -10.3,-46.4 4.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M620,163 l-7.0,32.5 3.5,0 -7.8,35.1 22.8,0 -7.8,-35.1 3.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M616,169 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M612,149 l-8.7,40.0 4.3,0 -9.6,43.2 28.0,0 -9.6,-43.2 4.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M608,179 l-5.4,25.0 2.7,0 -6.0,27.0 17.5,0 -6.0,-27.0 2.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M604,154 l-8.2,38.0 4.1,0 -9.1,41.0 26.6,0 -9.1,-41.0 4.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M600,169 l-6.7,31.0 3.3,0 -7.4,33.5 21.7,0 -7.4,-33.5 3.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M596,151 l-8.8,40.5 4.3,0 -9.7,43.7 28.4,0 -9.7,-43.7 4.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M592,166 l-7.4,34.0 3.6,0 -8.2,36.7 23.8,0 -8.2,-36.7 3.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M588,191 l-4.9,22.5 2.4,0 -5.4,24.3 15.8,0 -5.4,-24.3 2.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M584,186 l-5.6,26.0 2.8,0 -6.2,28.1 18.2,0 -6.2,-28.1 2.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M580,203 l-4.0,18.5 2.0,0 -4.4,20.0 13.0,0 -4.4,-20.0 2.0,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M576,173 l-7.6,35.0 3.7,0 -8.4,37.8 24.5,0 -8.4,-37.8 3.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M572,210 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M568,186 l-6.8,31.5 3.4,0 -7.6,34.0 22.1,0 -7.6,-34.0 3.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M564,199 l-5.6,26.0 2.8,0 -6.2,28.1 18.2,0 -6.2,-28.1 2.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M560,198 l-6.1,28.0 3.0,0 -6.7,30.2 19.6,0 -6.7,-30.2 3.0,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M556,227 l-3.1,14.5 1.5,0 -3.5,15.7 10.2,0 -3.5,-15.7 1.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M552,236 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M548,212 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M544,225 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M540,217 l-4.9,22.5 2.4,0 -5.4,24.3 15.8,0 -5.4,-24.3 2.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M536,240 l-2.5,11.5 1.2,0 -2.8,12.4 8.1,0 -2.8,-12.4 1.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M532,216 l-5.1,23.5 2.5,0 -5.6,25.4 16.4,0 -5.6,-25.4 2.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M528,238 l-2.7,12.5 1.3,0 -3.0,13.5 8.8,0 -3.0,-13.5 1.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M524,234 l-3.1,14.5 1.5,0 -3.5,15.7 10.2,0 -3.5,-15.7 1.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M520,222 l-4.3,20.0 2.1,0 -4.8,21.6 14.0,0 -4.8,-21.6 2.1,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M516,229 l-3.6,16.5 1.8,0 -4.0,17.8 11.6,0 -4.0,-17.8 1.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M512,231 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M508,238 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M504,246 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M500,247 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M496,249 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M492,248 l-1.8,8.5 0.9,0 -2.0,9.2 6.0,0 -2.0,-9.2 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M488,250 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M484,256 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M480,247 l-2.5,11.5 1.2,0 -2.8,12.4 8.1,0 -2.8,-12.4 1.2,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M476,253 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M472,265 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M468,259 l-1.8,8.5 0.9,0 -2.0,9.2 6.0,0 -2.0,-9.2 0.9,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M464,268 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M460,270 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M456,271 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M452,269 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M448,273 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M444,272 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M440,271 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M436,272 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M432,273 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M428,272 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M424,272 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M420,271 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M416,270 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M245,64 Q250,62 255,67 Q259,61 264,62 Q258,65 255,70 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M271,78 Q276,76 281,81 Q285,75 290,76 Q284,79 281,84 Z" Fill="#160E2F" Opacity="1"/>
+<Path Data="M221,77 Q226,75 231,80 Q235,74 240,75 Q234,78 231,83 Z" Fill="#160E2F" Opacity="1"/></Canvas>
+ <Rectangle Width="384" Height="216" Stroke="White" StrokeThickness="3" RadiusX="4" RadiusY="4"/>
+ <Path Fill="#EEFFFFFF" Data="M308,122 L344,144 308,166 Z"/></Grid></Viewbox>
+ <DockPanel Margin="16,14,16,15"><Border DockPanel.Dock="Right" VerticalAlignment="Center" Background="#462B68" Padding="10,5" CornerRadius="3"><TextBlock Text="16:9" FontSize="14" FontWeight="SemiBold"/></Border><StackPanel>
+ <TextBlock Text="Обычное видео" FontSize="16" FontWeight="SemiBold"/><TextBlock Margin="0,4,0,0" Text="Один кадр" FontSize="12" Foreground="#C4B3DC"/></StackPanel></DockPanel></StackPanel></Button><Button Name="StartShorts" Padding="0" Margin="9,0" Background="#261B37" BorderBrush="#55406C" BorderThickness="1">
+ <StackPanel Width="350"><Viewbox><Grid Width="640" Height="288"><Canvas Width="640" Height="288" ClipToBounds="True"><Canvas.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#190D42" Offset="0"/><GradientStop Color="#493895" Offset="0.31"/><GradientStop Color="#9671FA" Offset="0.52"/><GradientStop Color="#E6B5FF" Offset="0.65"/></LinearGradientBrush></Canvas.Background><Ellipse Fill="#A9FFFFFF" Canvas.Left="57" Canvas.Top="13" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="369" Canvas.Top="23" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="257" Canvas.Top="79" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="621" Canvas.Top="6" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="441" Canvas.Top="83" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="521" Canvas.Top="49" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="514" Canvas.Top="36" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="28" Canvas.Top="48" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="326" Canvas.Top="50" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="538" Canvas.Top="23" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="241" Canvas.Top="31" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="180" Canvas.Top="43" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="139" Canvas.Top="67" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="526" Canvas.Top="88" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="456" Canvas.Top="55" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="607" Canvas.Top="47" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="456" Canvas.Top="22" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="472" Canvas.Top="85" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="501" Canvas.Top="37" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="512" Canvas.Top="67" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="465" Canvas.Top="61" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="581" Canvas.Top="73" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="498" Canvas.Top="86" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="332" Canvas.Top="23" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="491" Canvas.Top="41" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="516" Canvas.Top="73" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="319" Canvas.Top="28" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="524" Canvas.Top="48" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="349" Canvas.Top="3" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="108" Canvas.Top="9" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="279" Canvas.Top="77" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="108" Canvas.Top="68" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="272" Canvas.Top="33" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="61" Canvas.Top="56" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="58" Canvas.Top="48" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="176" Canvas.Top="33" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="84" Canvas.Top="16" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="25" Canvas.Top="7" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="382" Canvas.Top="34" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="160" Canvas.Top="25" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="394" Canvas.Top="77" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="253" Canvas.Top="21" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="4" Canvas.Top="46" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="292" Canvas.Top="45" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="31" Canvas.Top="41" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="564" Canvas.Top="79" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="270" Canvas.Top="53" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="484" Canvas.Top="30" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="323" Canvas.Top="15" Width="1" Height="1"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="458" Canvas.Top="18" Width="2.4" Height="2.4"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="498" Canvas.Top="67" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#A9FFFFFF" Canvas.Left="147" Canvas.Top="45" Width="1.8" Height="1.8"/>
+<Ellipse Fill="#F8E6FF" Opacity="0.045" Width="168" Height="168" Canvas.Left="240" Canvas.Top="35"/>
+<Ellipse Fill="#F8E6FF" Opacity="0.09" Width="134" Height="134" Canvas.Left="257" Canvas.Top="52"/>
+<Ellipse Fill="#F8E6FF" Opacity="1" Width="96" Height="96" Canvas.Left="276" Canvas.Top="71"/>
+<Path Data="M268,162 l83,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M18,156 l47,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M58,117 l34,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M134,105 l51,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M98,143 l111,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M237,150 l120,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M32,116 l59,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M455,94 l62,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M82,160 l59,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M368,117 l117,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M433,120 l97,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M4,104 l34,-2 -18,3 30,1 -80,1z" Fill="#E6B5FF" Opacity="0.22"/>
+<Path Data="M0,288 L0,151 4,151 8,146 12,143 16,148 20,139 24,138 28,134 32,133 36,130 40,131 44,130 48,126 52,126 56,120 60,124 64,119 68,115 72,108 76,108 80,104 84,99 88,100 92,104 96,106 100,112 104,107 108,110 112,118 116,122 120,117 124,116 128,121 132,118 136,112 140,119 144,112 148,116 152,116 156,117 160,117 164,113 168,119 172,114 176,113 180,115 184,113 188,109 192,117 196,112 200,121 204,126 208,131 212,132 216,136 220,140 224,148 228,148 232,155 236,155 240,153 244,154 248,158 252,154 256,152 260,156 264,158 268,160 272,156 276,160 280,162 284,157 288,159 292,156 296,155 300,155 304,159 308,161 312,161 316,162 320,164 324,175 328,172 332,183 336,182 340,185 344,187 348,180 352,181 356,177 360,176 364,174 368,170 372,167 376,166 380,161 384,162 388,158 392,155 396,158 400,153 404,155 408,150 412,143 416,141 420,140 424,144 428,142 432,149 436,145 440,151 444,147 448,147 452,146 456,145 460,144 464,142 468,134 472,131 476,128 480,119 484,122 488,115 492,111 496,111 500,116 504,113 508,107 512,111 516,113 520,106 524,111 528,106 532,104 536,105 540,112 544,111 548,117 552,119 556,118 560,125 564,126 568,118 572,123 576,117 580,118 584,117 588,106 592,111 596,107 600,110 604,109 608,113 612,116 616,117 620,123 624,122 628,121 632,125 636,131 640,128 L640,288 Z" Fill="#7661CE" Opacity="1"/>
+<Path Data="M0,288 L0,127 4,130 8,126 12,133 16,137 20,141 24,143 28,142 32,145 36,149 40,160 44,162 48,169 52,170 56,170 60,176 64,177 68,171 72,171 76,168 80,171 84,166 88,164 92,172 96,175 100,175 104,183 108,180 112,189 116,187 120,188 124,193 128,190 132,199 136,201 140,196 144,205 148,206 152,210 156,210 160,216 164,215 168,208 172,207 176,209 180,202 184,202 188,196 192,190 196,185 200,185 204,190 208,189 212,191 216,189 220,189 224,188 228,193 232,197 236,195 240,187 244,191 248,185 252,192 256,189 260,190 264,186 268,187 272,189 276,182 280,185 284,183 288,174 292,167 296,164 300,160 304,155 308,153 312,150 316,151 320,153 324,147 328,156 332,153 336,158 340,162 344,157 348,163 352,155 356,158 360,153 364,155 368,159 372,160 376,156 380,161 384,158 388,153 392,154 396,152 400,155 404,151 408,147 412,146 416,144 420,139 424,143 428,147 432,148 436,149 440,158 444,163 448,164 452,171 456,168 460,175 464,172 468,174 472,175 476,172 480,172 484,174 488,179 492,176 496,179 500,177 504,180 508,176 512,175 516,174 520,173 524,175 528,172 532,171 536,171 540,171 544,178 548,179 552,184 556,186 560,193 564,189 568,194 572,193 576,195 580,194 584,187 588,187 592,185 596,185 600,184 604,176 608,176 612,177 616,176 620,170 624,165 628,163 632,163 636,157 640,157 L640,288 Z" Fill="#50379A" Opacity="1"/>
+<Path Data="M0,288 L0,194 4,196 8,187 12,192 16,186 20,182 24,183 28,185 32,182 36,186 40,184 44,189 48,192 52,192 56,197 60,191 64,191 68,190 72,189 76,184 80,179 84,180 88,177 92,173 96,169 100,171 104,168 108,167 112,165 116,160 120,163 124,160 128,153 132,154 136,153 140,153 144,160 148,163 152,164 156,166 160,172 164,178 168,174 172,179 176,180 180,176 184,171 188,175 192,174 196,173 200,170 204,173 208,166 212,174 216,176 220,176 224,176 228,178 232,174 236,179 240,180 244,183 248,184 252,180 256,185 260,196 264,196 268,201 272,213 276,212 280,214 284,221 288,220 292,223 296,215 300,218 304,213 308,216 312,214 316,213 320,212 324,215 328,221 332,218 336,224 340,227 344,221 348,229 352,226 356,225 360,232 364,228 368,237 372,231 376,237 380,246 384,249 388,243 392,243 396,246 400,249 404,238 408,242 412,235 416,233 420,224 424,219 428,219 432,219 436,211 440,212 444,218 448,211 452,212 456,209 460,213 464,207 468,202 472,204 476,205 480,203 484,204 488,206 492,206 496,200 500,205 504,196 508,194 512,191 516,185 520,183 524,174 528,169 532,164 536,160 540,153 544,154 548,149 552,153 556,152 560,151 564,148 568,155 572,148 576,153 580,149 584,148 588,151 592,150 596,147 600,147 604,151 608,148 612,155 616,148 620,146 624,152 628,144 632,141 636,137 640,137 L640,288 Z" Fill="#371D73" Opacity="1"/><Rectangle Canvas.Top="197" Width="640" Height="91"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#E6B5FF" Offset="0"/><GradientStop Color="#9671FA" Offset="0.24"/><GradientStop Color="#50379A" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle><Path Data="M593,202 l92,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M141,277 l13,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M268,286 l102,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M486,266 l16,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M229,215 l86,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M320,201 l98,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M200,210 l27,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M557,220 l107,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M94,284 l69,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M298,223 l30,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M332,286 l45,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M530,269 l18,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M422,250 l95,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M34,255 l48,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M124,278 l99,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M278,199 l37,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M428,239 l43,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M550,247 l85,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M538,222 l65,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M131,285 l31,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M458,255 l54,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M392,257 l88,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M260,275 l34,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M594,257 l66,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M196,257 l83,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M345,236 l19,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M174,244 l87,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M482,225 l108,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M630,280 l94,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M590,213 l97,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M315,223 l78,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M306,209 l11,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M29,222 l50,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M59,237 l78,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M262,282 l53,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M451,206 l63,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M481,199 l46,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M593,270 l26,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M217,216 l30,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M621,245 l102,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M66,278 l85,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M457,232 l92,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M84,260 l71,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M243,216 l82,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M306,226 l35,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M633,287 l52,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M605,275 l99,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M401,264 l62,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M240,279 l37,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M574,204 l43,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M255,214 l89,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M400,252 l25,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M466,247 l60,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M486,245 l46,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M220,227 l38,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M56,265 l77,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M92,274 l79,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M3,203 l59,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M440,248 l39,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M527,231 l22,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M373,262 l56,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M532,260 l84,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M71,287 l68,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M226,232 l13,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M30,258 l15,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M132,280 l28,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M211,238 l40,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M550,203 l88,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M148,279 l47,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M104,279 l81,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M553,208 l96,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M139,252 l100,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M143,201 l49,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M523,281 l44,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M484,203 l81,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M363,240 l97,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M99,274 l56,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M109,274 l110,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M356,243 l91,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M282,258 l46,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M521,273 l29,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M26,202 l53,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M444,278 l11,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M357,283 l78,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M51,281 l19,1 -8,1z" Fill="#50379A" Opacity="0.3"/>
+<Path Data="M315,266 l49,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M310,252 l36,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M294,227 l20,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M285,275 l11,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M305,272 l53,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M301,220 l11,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M298,202 l46,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M308,225 l14,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M290,243 l48,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M298,205 l24,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M295,267 l16,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M308,197 l15,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M300,261 l47,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M286,225 l43,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M316,263 l35,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M291,251 l19,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M291,251 l39,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M286,244 l46,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M316,220 l62,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M310,253 l48,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M293,254 l41,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M291,273 l64,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M292,241 l11,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M294,229 l19,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M309,278 l46,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M299,277 l38,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M312,257 l22,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M310,251 l27,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M305,225 l58,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M285,277 l62,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M322,247 l63,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M310,200 l29,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M318,200 l40,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M299,269 l53,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M298,231 l39,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M306,255 l43,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M312,276 l52,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M318,228 l64,1 -12,2z" Fill="#F8E6FF" Opacity="0.65"/>
+<Path Data="M0,162 L4,164 L8,166 L12,167 L16,168 L20,170 L24,170 L28,171 L32,172 L36,173 L40,174 L44,176 L48,178 L52,180 L56,182 L60,185 L64,188 L68,191 L72,194 L76,196 L80,199 L84,202 L88,204 L92,205 L96,207 L100,208 L104,208 L108,208 L112,208 L116,208 L120,208 L124,207 L128,207 L132,207 L136,207 L140,207 L144,208 L148,209 L152,211 L156,212 L160,214 L164,215 L168,217 L172,219 L176,220 L180,221 L184,222 L0,230z" Fill="#221457" Opacity="1"/>
+<Path Data="M0,69 l-10.1,46.5 5.0,0 -11.2,50.2 32.6,0 -11.2,-50.2 5.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M4,96 l-7.4,34.0 3.6,0 -8.2,36.7 23.8,0 -8.2,-36.7 3.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M8,90 l-8.2,38.0 4.1,0 -9.1,41.0 26.6,0 -9.1,-41.0 4.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M12,87 l-8.7,40.0 4.3,0 -9.6,43.2 28.0,0 -9.6,-43.2 4.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M16,125 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M20,86 l-9.1,42.0 4.5,0 -10.1,45.4 29.4,0 -10.1,-45.4 4.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M24,116 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M28,78 l-10.1,46.5 5.0,0 -11.2,50.2 32.6,0 -11.2,-50.2 5.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M32,81 l-9.9,45.5 4.9,0 -10.9,49.1 31.9,0 -10.9,-49.1 4.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M36,111 l-6.7,31.0 3.3,0 -7.4,33.5 21.7,0 -7.4,-33.5 3.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M40,139 l-3.8,17.5 1.9,0 -4.2,18.9 12.2,0 -4.2,-18.9 1.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M44,115 l-6.6,30.5 3.3,0 -7.3,32.9 21.4,0 -7.3,-32.9 3.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M48,105 l-7.9,36.5 3.9,0 -8.8,39.4 25.6,0 -8.8,-39.4 3.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M52,121 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M56,113 l-7.5,34.5 3.7,0 -8.3,37.3 24.2,0 -8.3,-37.3 3.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M60,127 l-6.3,29.0 3.1,0 -7.0,31.3 20.3,0 -7.0,-31.3 3.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M64,136 l-5.6,26.0 2.8,0 -6.2,28.1 18.2,0 -6.2,-28.1 2.8,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M68,166 l-2.7,12.5 1.3,0 -3.0,13.5 8.8,0 -3.0,-13.5 1.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M72,151 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M76,151 l-4.9,22.5 2.4,0 -5.4,24.3 15.8,0 -5.4,-24.3 2.4,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M80,147 l-5.6,26.0 2.8,0 -6.2,28.1 18.2,0 -6.2,-28.1 2.8,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M84,166 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M88,160 l-4.8,22.0 2.3,0 -5.3,23.8 15.4,0 -5.3,-23.8 2.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M92,173 l-3.5,16.0 1.7,0 -3.8,17.3 11.2,0 -3.8,-17.3 1.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M96,185 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M100,188 l-2.2,10.0 1.1,0 -2.4,10.8 7.0,0 -2.4,-10.8 1.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M104,186 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M108,172 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M112,174 l-3.7,17.0 1.8,0 -4.1,18.4 11.9,0 -4.1,-18.4 1.8,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M116,191 l-1.8,8.5 0.9,0 -2.0,9.2 6.0,0 -2.0,-9.2 0.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M120,186 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M124,185 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M128,186 l-2.3,10.5 1.1,0 -2.5,11.3 7.4,0 -2.5,-11.3 1.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M132,194 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M136,191 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M140,194 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M144,196 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M148,194 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M152,200 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M156,203 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M160,203 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M164,208 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M168,209 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M172,213 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M176,214 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M180,216 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M184,217 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M640,162 L636,164 L632,167 L628,169 L624,170 L620,172 L616,173 L612,174 L608,175 L604,176 L600,178 L596,180 L592,182 L588,184 L584,187 L580,189 L576,192 L572,195 L568,198 L564,201 L560,204 L556,206 L552,208 L548,210 L544,211 L540,212 L536,213 L532,213 L528,213 L524,212 L520,212 L516,211 L512,211 L508,210 L504,210 L500,210 L496,211 L492,211 L488,212 L640,230z" Fill="#221457" Opacity="1"/>
+<Path Data="M640,101 l-6.6,30.5 3.3,0 -7.3,32.9 21.4,0 -7.3,-32.9 3.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M636,75 l-9.6,44.5 4.7,0 -10.7,48.1 31.2,0 -10.7,-48.1 4.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M632,124 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M628,125 l-4.8,22.0 2.3,0 -5.3,23.8 15.4,0 -5.3,-23.8 2.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M624,139 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M620,106 l-7.2,33.0 3.5,0 -7.9,35.6 23.1,0 -7.9,-35.6 3.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M616,113 l-6.5,30.0 3.2,0 -7.2,32.4 21.0,0 -7.2,-32.4 3.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M612,90 l-9.1,42.0 4.5,0 -10.1,45.4 29.4,0 -10.1,-45.4 4.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M608,121 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M604,117 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M600,140 l-4.1,19.0 2.0,0 -4.6,20.5 13.3,0 -4.6,-20.5 2.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M596,132 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M592,154 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M588,127 l-6.2,28.5 3.0,0 -6.8,30.8 19.9,0 -6.8,-30.8 3.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M584,128 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M580,141 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M576,151 l-4.4,20.5 2.2,0 -4.9,22.1 14.3,0 -4.9,-22.1 2.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M572,144 l-5.5,25.5 2.7,0 -6.1,27.5 17.9,0 -6.1,-27.5 2.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M568,170 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M564,165 l-3.9,18.0 1.9,0 -4.3,19.4 12.6,0 -4.3,-19.4 1.9,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M560,185 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M556,168 l-4.1,19.0 2.0,0 -4.6,20.5 13.3,0 -4.6,-20.5 2.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M552,194 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M548,186 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M544,199 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M540,193 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M536,191 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M532,200 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M528,203 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M524,203 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M520,200 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M516,199 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M512,200 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M508,199 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M504,201 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M500,205 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M496,205 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M492,205 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M488,207 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#221457" Opacity="1"/>
+<Path Data="M0,222 L4,224 L8,227 L12,229 L16,231 L20,232 L24,234 L28,235 L32,236 L36,238 L40,239 L44,241 L48,243 L52,245 L56,248 L60,251 L64,254 L68,257 L72,260 L76,263 L80,265 L84,268 L88,270 L92,272 L96,273 L100,274 L104,274 L108,274 L112,274 L116,273 L120,273 L124,272 L128,271 L132,271 L136,271 L140,271 L144,271 L0,316z" Fill="#130D31" Opacity="1"/>
+<Path Data="M0,159 l-6.8,31.5 3.4,0 -7.6,34.0 22.1,0 -7.6,-34.0 3.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M4,116 l-11.7,54.0 5.8,0 -13.0,58.3 37.8,0 -13.0,-58.3 5.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M8,157 l-7.6,35.0 3.7,0 -8.4,37.8 24.5,0 -8.4,-37.8 3.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M12,180 l-5.3,24.5 2.6,0 -5.9,26.5 17.1,0 -5.9,-26.5 2.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M16,166 l-7.0,32.5 3.5,0 -7.8,35.1 22.8,0 -7.8,-35.1 3.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M20,173 l-6.4,29.5 3.1,0 -7.1,31.9 20.7,0 -7.1,-31.9 3.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M24,168 l-7.2,33.0 3.5,0 -7.9,35.6 23.1,0 -7.9,-35.6 3.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M28,156 l-8.6,39.5 4.2,0 -9.5,42.7 27.6,0 -9.5,-42.7 4.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M32,158 l-8.5,39.0 4.2,0 -9.4,42.1 27.3,0 -9.4,-42.1 4.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M36,173 l-7.0,32.5 3.5,0 -7.8,35.1 22.8,0 -7.8,-35.1 3.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M40,179 l-6.5,30.0 3.2,0 -7.2,32.4 21.0,0 -7.2,-32.4 3.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M44,198 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M48,216 l-2.9,13.5 1.4,0 -3.2,14.6 9.5,0 -3.2,-14.6 1.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M52,191 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M56,216 l-3.5,16.0 1.7,0 -3.8,17.3 11.2,0 -3.8,-17.3 1.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M60,199 l-5.6,26.0 2.8,0 -6.2,28.1 18.2,0 -6.2,-28.1 2.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M64,217 l-4.0,18.5 2.0,0 -4.4,20.0 13.0,0 -4.4,-20.0 2.0,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M68,229 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M72,228 l-3.5,16.0 1.7,0 -3.8,17.3 11.2,0 -3.8,-17.3 1.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M76,232 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M80,244 l-2.3,10.5 1.1,0 -2.5,11.3 7.4,0 -2.5,-11.3 1.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M84,246 l-2.4,11.0 1.2,0 -2.6,11.9 7.7,0 -2.6,-11.9 1.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M88,240 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M92,241 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M96,246 l-2.9,13.5 1.4,0 -3.2,14.6 9.5,0 -3.2,-14.6 1.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M100,259 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M104,260 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M108,255 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M112,259 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M116,262 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M120,262 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M124,263 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M128,261 l-1.1,5.0 0.5,0 -1.2,5.4 3.5,0 -1.2,-5.4 0.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M132,265 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M136,264 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M140,266 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M144,266 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M640,222 L636,224 L632,225 L628,227 L624,228 L620,229 L616,230 L612,230 L608,231 L604,232 L600,233 L596,235 L592,236 L588,238 L584,241 L580,243 L576,246 L572,249 L568,252 L564,255 L560,257 L556,260 L552,262 L548,263 L544,265 L540,266 L536,266 L532,266 L528,266 L524,266 L520,266 L516,266 L512,265 L508,265 L504,266 L500,266 L496,267 L492,268 L488,269 L484,271 L480,273 L476,274 L472,276 L468,278 L464,279 L460,281 L456,282 L452,282 L448,282 L444,282 L640,316z" Fill="#130D31" Opacity="1"/>
+<Path Data="M640,127 l-10.3,47.5 5.1,0 -11.4,51.3 33.2,0 -11.4,-51.3 5.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M636,146 l-8.5,39.0 4.2,0 -9.4,42.1 27.3,0 -9.4,-42.1 4.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M632,114 l-12.0,55.5 5.9,0 -13.3,59.9 38.9,0 -13.3,-59.9 5.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M628,174 l-5.7,26.5 2.8,0 -6.4,28.6 18.6,0 -6.4,-28.6 2.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M624,175 l-5.7,26.5 2.8,0 -6.4,28.6 18.6,0 -6.4,-28.6 2.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M620,133 l-10.4,48.0 5.1,0 -11.5,51.8 33.6,0 -11.5,-51.8 5.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M616,182 l-5.2,24.0 2.6,0 -5.8,25.9 16.8,0 -5.8,-25.9 2.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M612,152 l-8.5,39.0 4.2,0 -9.4,42.1 27.3,0 -9.4,-42.1 4.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M608,143 l-9.5,44.0 4.7,0 -10.6,47.5 30.8,0 -10.6,-47.5 4.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M604,205 l-2.9,13.5 1.4,0 -3.2,14.6 9.5,0 -3.2,-14.6 1.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M600,195 l-4.1,19.0 2.0,0 -4.6,20.5 13.3,0 -4.6,-20.5 2.0,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M596,192 l-4.7,21.5 2.3,0 -5.2,23.2 15.1,0 -5.2,-23.2 2.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M592,194 l-4.5,21.0 2.2,0 -5.0,22.7 14.7,0 -5.0,-22.7 2.2,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M588,214 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M584,170 l-7.7,35.5 3.8,0 -8.5,38.3 24.9,0 -8.5,-38.3 3.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M580,215 l-3.0,14.0 1.5,0 -3.4,15.1 9.8,0 -3.4,-15.1 1.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M576,192 l-5.9,27.0 2.9,0 -6.5,29.2 18.9,0 -6.5,-29.2 2.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M572,185 l-6.9,32.0 3.4,0 -7.7,34.6 22.4,0 -7.7,-34.6 3.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M568,219 l-3.6,16.5 1.8,0 -4.0,17.8 11.6,0 -4.0,-17.8 1.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M564,225 l-3.2,15.0 1.6,0 -3.6,16.2 10.5,0 -3.6,-16.2 1.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M560,223 l-3.7,17.0 1.8,0 -4.1,18.4 11.9,0 -4.1,-18.4 1.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M556,220 l-4.3,20.0 2.1,0 -4.8,21.6 14.0,0 -4.8,-21.6 2.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M552,212 l-5.4,25.0 2.7,0 -6.0,27.0 17.5,0 -6.0,-27.0 2.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M548,246 l-1.8,8.5 0.9,0 -2.0,9.2 6.0,0 -2.0,-9.2 0.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M544,249 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M540,235 l-3.4,15.5 1.7,0 -3.7,16.7 10.9,0 -3.7,-16.7 1.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M536,247 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M532,240 l-2.8,13.0 1.4,0 -3.1,14.0 9.1,0 -3.1,-14.0 1.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M528,252 l-1.5,7.0 0.7,0 -1.7,7.6 4.9,0 -1.7,-7.6 0.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M524,233 l-3.6,16.5 1.8,0 -4.0,17.8 11.6,0 -4.0,-17.8 1.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M520,242 l-2.6,12.0 1.3,0 -2.9,13.0 8.4,0 -2.9,-13.0 1.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M516,240 l-2.8,13.0 1.4,0 -3.1,14.0 9.1,0 -3.1,-14.0 1.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M512,244 l-2.3,10.5 1.1,0 -2.5,11.3 7.4,0 -2.5,-11.3 1.1,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M508,252 l-1.4,6.5 0.7,0 -1.6,7.0 4.5,0 -1.6,-7.0 0.7,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M504,254 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M500,247 l-2.1,9.5 1.0,0 -2.3,10.3 6.7,0 -2.3,-10.3 1.0,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M496,255 l-1.3,6.0 0.6,0 -1.4,6.5 4.2,0 -1.4,-6.5 0.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M492,257 l-1.2,5.5 0.6,0 -1.3,5.9 3.9,0 -1.3,-5.9 0.6,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M488,254 l-1.6,7.5 0.8,0 -1.8,8.1 5.2,0 -1.8,-8.1 0.8,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M484,255 l-1.7,8.0 0.9,0 -1.9,8.6 5.6,0 -1.9,-8.6 0.9,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M480,265 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M476,265 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M472,268 l-0.9,4.0 0.4,0 -1.0,4.3 2.8,0 -1.0,-4.3 0.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M468,269 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M464,270 l-1.0,4.5 0.5,0 -1.1,4.9 3.2,0 -1.1,-4.9 0.5,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M460,275 l-0.7,3.0 0.3,0 -0.7,3.2 2.1,0 -0.7,-3.2 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M456,275 l-0.8,3.5 0.4,0 -0.8,3.8 2.5,0 -0.8,-3.8 0.4,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M452,277 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M448,277 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M444,277 l-0.5,2.5 0.3,0 -0.6,2.7 1.8,0 -0.6,-2.7 0.3,0 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M245,64 Q250,62 255,67 Q259,61 264,62 Q258,65 255,70 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M271,78 Q276,76 281,81 Q285,75 290,76 Q284,79 281,84 Z" Fill="#130D31" Opacity="1"/>
+<Path Data="M221,77 Q226,75 231,80 Q235,74 240,75 Q234,78 231,83 Z" Fill="#130D31" Opacity="1"/></Canvas>
+ <Rectangle Width="144" Height="256" Stroke="White" StrokeThickness="3" RadiusX="4" RadiusY="4"/>
+ <Path Fill="#EEFFFFFF" Data="M308,122 L344,144 308,166 Z"/></Grid></Viewbox>
+ <DockPanel Margin="16,14,16,15"><Border DockPanel.Dock="Right" VerticalAlignment="Center" Background="#462B68" Padding="10,5" CornerRadius="3"><TextBlock Text="9:16" FontSize="14" FontWeight="SemiBold"/></Border><StackPanel>
+ <TextBlock Text="Shorts" FontSize="16" FontWeight="SemiBold"/><TextBlock Margin="0,4,0,0" Text="Игра и модель" FontSize="12" Foreground="#C4B3DC"/></StackPanel></DockPanel></StackPanel></Button></StackPanel>
+<Button Name="OpenStart" HorizontalAlignment="Center" Padding="22,10" Margin="0,26,0,0" Background="#4D2B74"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" FontSize="15"/><TextBlock Text="Открыть проект" Margin="9,0,15,0"/><TextBlock Text="Ctrl+O" Foreground="#CAB1E9"/></StackPanel></Button>
+</StackPanel></Border></Grid></Window>
