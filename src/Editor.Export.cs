@@ -92,12 +92,13 @@ partial class Editor{
   if(!dest.EndsWith(".mp4",StringComparison.OrdinalIgnoreCase)){Error("Укажите расширение .mp4");return;}
   if(p.files.Contains(dest,StringComparer.OrdinalIgnoreCase)){Error("Выберите другое имя, чтобы сохранить исходник.");return;}
   busy=true;cancelRender=false;
-  var dialog=new Window{Owner=win,Width=480,Height=245,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,Title="Kadrift   /   Экспорт",Background=Ink("#231B30"),Foreground=Brushes.White,ShowInTaskbar=false};
+  var dialog=new Window{Owner=win,Width=480,Height=245,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,Title="Kadrift   /   Экспорт",Background=Frost(),Foreground=Brushes.White,ShowInTaskbar=false};
+  DarkChrome(dialog);
   var body=new StackPanel{Margin=new Thickness(22)};dialog.Content=body;
   body.Children.Add(new TextBlock{Text=Name(dest),FontWeight=FontWeights.SemiBold,FontSize=17,TextTrimming=TextTrimming.CharacterEllipsis});
   body.Children.Add(new TextBlock{Text=p.W()+" × "+p.H()+"     •     "+FPS+" fps     •     H.264  /  AAC     •     "+TC(p.Total()),Foreground=Ink("#ABABBE"),Margin=new Thickness(0,5,0,17)});
   var msg=new TextBlock{Text="Подготовка…"};body.Children.Add(msg);
-  var progress=new ProgressBar{Minimum=0,Maximum=1,Height=7,Margin=new Thickness(0,10,0,15),Foreground=Ink("#9685FF"),Background=Ink("#373743"),BorderThickness=new Thickness(0)};
+  var progress=new ProgressBar{Minimum=0,Maximum=1,Height=7,Margin=new Thickness(0,10,0,15),Foreground=Ink("#52AAFF"),Background=Ink("#373743"),BorderThickness=new Thickness(0)};
   body.Children.Add(progress);
   var cancel=new Button{Style=(Style)win.FindResource(typeof(Button)),Content="Отменить экспорт",HorizontalAlignment=HorizontalAlignment.Right};body.Children.Add(cancel);
   Action abort=()=>{cancelRender=true;cancel.IsEnabled=false;msg.Text="Остановка…";var active=encoder;try{if(active!=null)active.Kill();}catch(Exception failureToLog){Diagnostics.Log(failureToLog);}};

@@ -28,9 +28,11 @@ partial class Editor {
  }
  Window Form(string title, out StackPanel panel){
   panel=new StackPanel{Margin=new Thickness(18)};
-  return new Window{Owner=win,Title="Kadrift  /  "+title,Background=Ink("#241E32"),Foreground=Brushes.White,
+  panel.Resources.MergedDictionaries.Add(win.Resources);
+  var dialog=new Window{Owner=win.IsLoaded?win:null,Title="Kadrift  /  "+title,Background=Frost(),Foreground=Brushes.White,
    Width=455,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,
    ShowInTaskbar=false,Content=panel};
+  DarkChrome(dialog);return dialog;
  }
  Button Command(Panel panel,string title,Action action){
   var b=new Button{Content=title,Style=(Style)win.FindResource(typeof(Button)),Margin=new Thickness(2,5,2,2)};
@@ -43,15 +45,22 @@ partial class Editor {
  }
  OutputSpec Options(){
   StackPanel body;var dialog=Form("Параметры экспорта",out body);
+  DialogHeading(body,"Экспорт MP4",true);
   var enabled=new CheckBox{Content="Нормализовать громкость",Foreground=Brushes.White,IsChecked=false};
   body.Children.Add(enabled);
   var goal=Choices(body,Targets.Select(t=>t+"   •   −14 LUFS / −1,5 dBTP").ToArray(),0);
   goal.IsEnabled=false;enabled.Click+=(s,e)=>goal.IsEnabled=enabled.IsChecked==true;
+  DialogHeading(body,"Кодировщик H.264");
   var spec=new OutputSpec();var picker=EncoderPicker(body);
-  Command(body,"Выбрать файл…",()=>{spec.codec=picker.SelectedIndex;SaveSetting("encoder",spec.codec);if(enabled.IsChecked==true)spec.target=goal.SelectedIndex;dialog.DialogResult=true;});
-  bool queue=false;
+  AccentAction(Command(body,"Выбрать файл…",()=>{spec.codec=picker.SelectedIndex;SaveSetting("encoder",spec.codec);if(enabled.IsChecked==true)spec.target=goal.SelectedIndex;dialog.DialogResult=true;}));
+  DialogHeading(body,"Несколько файлов");
+  bool queue=false,shorts=false;
+  Command(body,"Отдельные Shorts по отметкам…",()=>{shorts=true;dialog.Close();});
   Command(body,"Пакетный экспорт и пресеты…",()=>{queue=true;dialog.Close();});
-  bool ok=dialog.ShowDialog()==true;if(queue)Batch();return ok?spec:null;
+#if SMOKE
+  if(PreviewDialog(dialog,"Export"))return null;
+#endif
+  bool ok=dialog.ShowDialog()==true;if(queue)Batch();if(shorts)ExportShorts();return ok?spec:null;
  }
  static string SecondPass(string log){
   int i=log.LastIndexOf('{'),j=log.LastIndexOf('}');

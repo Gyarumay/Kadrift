@@ -33,6 +33,7 @@ public class Pose{
 public class GradeKey{public double t,b,c,s;public GradeKey Copy(){return (GradeKey)MemberwiseClone();}}
 public class Clip{
  public double speed=1;
+ public bool shortFile;
  public double lastTop=32,seconds=.5;
  public string transition="";
  public bool fit;

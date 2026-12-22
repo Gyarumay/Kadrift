@@ -33,8 +33,8 @@ partial class Editor {
 partial class Studio:Window {
  readonly string input,folder;
  string active;
- TextBox subs=new TextBox{AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,TextWrapping=TextWrapping.Wrap,Background=Brush("#191725"),Foreground=Brushes.White,Padding=new Thickness(10),FontSize=14};
- TextBlock status=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=Brush("#C5B7FF"),Margin=new Thickness(4,8,4,0)};
+ TextBox subs=new TextBox{AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,TextWrapping=TextWrapping.Wrap,Background=Brushes.Transparent,BorderThickness=new Thickness(0),CaretBrush=Brushes.White,Foreground=Brushes.White,Padding=new Thickness(4),FontSize=14};
+ TextBlock status=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=Brush("#B2C7E0"),Margin=new Thickness(4,8,4,0)};
  ComboBox lang=new ComboBox{ItemsSource=new[]{"auto","ru","en","uk","de","fr","es","ja","zh"},SelectedIndex=0,Width=75,Margin=new Thickness(4)};
  ComboBox length=new ComboBox{ItemsSource=new[]{"5","10","15","20","30","45","60","90","120","180","300","600"},IsEditable=true,Text="30",Width=80,Margin=new Thickness(4),ToolTip="Выберите или введите число секунд"};
  ComboBox mode=new ComboBox{ItemsSource=new[]{"Всё видео","По речи"},SelectedIndex=0,Width=125,Margin=new Thickness(4)};
@@ -45,12 +45,13 @@ partial class Studio:Window {
  volatile bool cancelled;
  static SolidColorBrush Brush(string hex){return (SolidColorBrush)new BrushConverter().ConvertFromString(hex);}
  void Row(string title){
-  row=new WrapPanel{Margin=new Thickness(0,5,0,5)};
-  panel.Children.Add(row);
-  row.Children.Add(new TextBlock{Text=title,Width=116,VerticalAlignment=VerticalAlignment.Center,Foreground=Brush("#BDB4CF")});
+  row=new WrapPanel();
+  panel.Children.Add(new Border{Child=row,Background=Brush("#16FFFFFF"),Padding=new Thickness(12,6,9,6),CornerRadius=new CornerRadius(14),Margin=new Thickness(0,0,0,7)});
+  row.Children.Add(new TextBlock{Text=title,Width=109,FontWeight=FontWeights.SemiBold,VerticalAlignment=VerticalAlignment.Center,Foreground=Brush("#E6EBF6")});
  }
  void ActionButton(string title,Func<Task> run){
-  var b=new Button{Content=title,Padding=new Thickness(12,7,12,7),Margin=new Thickness(3),Foreground=Brushes.White,Background=Brush("#49396E"),BorderThickness=new Thickness(0)};
+  var b=new Button{Content=title,Padding=new Thickness(12,7,12,7),Margin=new Thickness(3),Foreground=Brushes.White,Background=Brush("#384760"),BorderThickness=new Thickness(0)};
+  if(title=="Автосубтитры"||title=="Нарезать")b.Background=Brush("#1378ED");
   row.Children.Add(b);
   b.Click+=async(s,e)=>{
    if(running)return;
@@ -62,15 +63,22 @@ partial class Studio:Window {
  }
  Task Done(){return Task.FromResult(0);}
  public Studio(Window owner,string path){
-  Owner=owner;WindowStartupLocation=WindowStartupLocation.CenterOwner;Width=790;Height=640;MinHeight=540;MinWidth=740;
-  Background=Brush("#231E31");Foreground=Brushes.White;Title="Kadrift 2.0   /   Субтитры, автонарезка и публикация";
+  Editor.DarkChrome(this);
+  if(owner!=null)Resources.MergedDictionaries.Add(owner.Resources);
+  Owner=owner!=null&&owner.IsLoaded?owner:null;WindowStartupLocation=WindowStartupLocation.CenterOwner;Width=830;Height=640;MinHeight=540;MinWidth=740;
+  Background=Editor.Frost();Foreground=Brushes.White;Title="Kadrift 2.1.0   /   Субтитры, автонарезка и публикация";
   input=active=path;
   folder=Path.Combine(Path.GetDirectoryName(input),"Kadrift-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,5));
   var dock=new DockPanel{Margin=new Thickness(20)};Content=dock;
   DockPanel.SetDock(panel,Dock.Top);dock.Children.Add(panel);
-  DockPanel.SetDock(status,Dock.Bottom);dock.Children.Add(status);dock.Children.Add(subs);
-  panel.Children.Add(new TextBlock{Text=Path.GetFileName(input),ToolTip=input,FontSize=19,TextTrimming=TextTrimming.CharacterEllipsis,Margin=new Thickness(0,0,0,8)});
-  Row("Речь • язык");row.Children.Add(lang);
+  DockPanel.SetDock(status,Dock.Bottom);dock.Children.Add(status);
+  var editor=new Grid();editor.Children.Add(subs);
+  var empty=new TextBlock{Text="Здесь появятся субтитры. Распознайте речь или откройте SRT.",Foreground=Brush("#A7B3C5"),Margin=new Thickness(6),FontSize=14,IsHitTestVisible=false,TextWrapping=TextWrapping.Wrap};
+  editor.Children.Add(empty);
+  subs.TextChanged+=(s,e)=>empty.Visibility=subs.Text.Length==0?Visibility.Visible:Visibility.Collapsed;
+  dock.Children.Add(new Border{Background=Brush("#62091018"),Padding=new Thickness(10),CornerRadius=new CornerRadius(14),Child=editor});
+  panel.Children.Add(new TextBlock{Text=Path.GetFileName(input),ToolTip=input,FontSize=22,FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis,Margin=new Thickness(2,0,0,17)});
+  Row("Язык речи");row.Children.Add(lang);
   ActionButton("Автосубтитры",Transcribe);
   ActionButton("Открыть SRT",()=>{var d=new OpenFileDialog{Filter="Субтитры|*.srt"};if(d.ShowDialog(this)==true)subs.Text=File.ReadAllText(d.FileName);return Done();});
   ActionButton("Сохранить SRT",()=>{var d=new SaveFileDialog{Filter="Субтитры|*.srt",FileName=Path.GetFileNameWithoutExtension(input)};if(d.ShowDialog(this)==true){
@@ -83,7 +91,7 @@ partial class Studio:Window {
   Row("Публикация");ActionButton("Выбрать MP4",()=>{var d=new OpenFileDialog{Filter="Видео|*.mp4"};if(d.ShowDialog(this)==true)active=d.FileName;Ready();return Done();});
   ActionButton("Просмотр",()=>{Process.Start(new ProcessStartInfo(active){UseShellExecute=true});return Done();});
   ActionButton("YouTube • лично",()=>Upload(false));ActionButton("TikTok • черновик",()=>Upload(true));
-  panel.Children.Add(new TextBlock{Text="Всё видео — равные части и остаток. По речи — до 5 фрагментов не длиннее заданного времени.",Margin=new Thickness(0,6,0,10)});
+  panel.Children.Add(new TextBlock{Text="«Всё видео» делит запись по времени. «По речи» выбирает до пяти фрагментов заданной длины или короче.",TextWrapping=TextWrapping.Wrap,Foreground=Brush("#B9C9E0"),Margin=new Thickness(3,5,3,14)});
   Closing+=(s,e)=>{
    if(!running)return;
    e.Cancel=true;
@@ -94,7 +102,7 @@ partial class Studio:Window {
    }
   };Ready();
  }
- void Ready(){status.Text="Для просмотра и загрузки  •  "+active;}
+ void Ready(){status.Text="Для просмотра и загрузки   ·   "+Path.GetFileName(active);status.ToolTip=active;}
  static string Quote(string s){return "\""+s+"\"";}
  static string root=AppDomain.CurrentDomain.BaseDirectory;
  async Task Execute(string exe,string args,string cwd){
@@ -154,7 +162,7 @@ partial class Studio:Window {
   return parts;
  }
  Task Clips(){return MakeClips(true);}
- async Task MakeClips(bool reveal){
+ async Task MakeClips(bool reveal,bool vertical=false,int[] selectedParts=null){
   int seconds;
   if(!int.TryParse(length.Text,out seconds)||seconds<1)throw new Exception("Введите целое число секунд от 1.");
   List<double[]> list;
@@ -166,12 +174,32 @@ partial class Studio:Window {
   if(string.IsNullOrWhiteSpace(subs.Text))await Transcribe();
   list=Segments(subs.Text,seconds);
   }
-  if(list.Count>20&&MessageBox.Show(this,"Создать файлов: "+list.Count+"?","Автонарезка",MessageBoxButton.YesNo)!=MessageBoxResult.Yes){Ready();return;}
+  if(selectedParts!=null&&selectedParts.Length==0)return;
+  int[] numbers=Enumerable.Range(1,list.Count).ToArray();
+  if(reveal){
+   var rows=list.Select((x,id)=>new CutRow(id,"",x[0],x[1]-x[0],true,null,input,(x[0]+x[1])*.5)).ToList();
+   var pick=new CutPicker(rows);var stack=new StackPanel{Margin=new Thickness(20)};stack.Children.Add(pick);
+   var dialog=new Window{Owner=this,Title="Автонарезка  /  Выбор фрагментов",Width=520,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Brush("#252B37"),Foreground=Brushes.White,Content=stack};
+   Editor.DarkChrome(dialog);
+   if(Owner!=null)dialog.Resources.MergedDictionaries.Add(Owner.Resources);
+   dialog.Background=Editor.Frost();
+   var crop=new CheckBox{Content="Shorts 9:16 • обрезать по центру, 1080 × 1920",IsChecked=false,Foreground=Brushes.White,Margin=new Thickness(0,14,0,10)};
+   stack.Children.Add(crop);
+   var ok=new Button{Background=Brush("#177BEF"),Content="Сохранить отдельными MP4",Padding=new Thickness(12,9,12,9)};
+   ok.Click+=(s,e)=>dialog.DialogResult=true;stack.Children.Add(ok);
+   pick.Changed=()=>ok.IsEnabled=rows.Any(row=>row.Checked);
+   if(dialog.ShowDialog()!=true){Ready();return;}
+   vertical=crop.IsChecked==true;selectedParts=rows.Where(row=>row.Checked).Select(row=>row.Index).ToArray();
+  }
+  if(selectedParts!=null){
+   numbers=selectedParts.Select(index=>index+1).ToArray();
+   list=selectedParts.Select(index=>list[index]).ToList();
+  }
   var dir=Directory.CreateDirectory(Path.Combine(folder,"Clips-"+Guid.NewGuid().ToString("N").Substring(0,6))).FullName;
   int i=0;
   foreach(var x in list){
    status.Text="Автонарезка  •  "+(++i)+" / "+list.Count;
-   await FF("-ss "+Num(x[0])+" -i "+Quote(input)+" -t "+Num(x[1]-x[0])+Encode+"Clip-"+i.ToString("D4")+".mp4",dir);
+   await FF("-ss "+Num(x[0])+" -i "+Quote(input)+" -t "+Num(x[1]-x[0])+(vertical?" -vf scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1":"")+Encode+(vertical?"Shorts-":"Clip-")+numbers[i-1].ToString("D3")+".mp4",dir);
   }
   status.Text="Готово клипов: "+i+". Для публикации нажмите «Выбрать MP4».";
   if(reveal)Process.Start("explorer.exe",Quote(dir));

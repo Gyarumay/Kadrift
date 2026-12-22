@@ -49,7 +49,7 @@ partial class Editor{
  static void DownloadTrack(string url, string temp){
   try{
    using(var request=new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get,url)){
-    request.Headers.UserAgent.ParseAdd("Kadrift/2.0.0 (desktop video editor, CC0 library)");
+    request.Headers.UserAgent.ParseAdd("Kadrift/2.1.0 (desktop video editor, CC0 library)");
     using(var response=client.SendAsync(request).GetAwaiter().GetResult()){
      response.EnsureSuccessStatusCode();
      File.WriteAllBytes(temp,response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult());
@@ -127,8 +127,8 @@ partial class Editor{
   public MusicPanel(Editor parent){
    edit=parent;
    using(var stream=typeof(Editor).Assembly.GetManifestResourceStream("Library.xaml"))ui=(Grid)XamlReader.Load(stream);
-   window=new Window{Owner=edit.win.IsVisible?edit.win:null,Width=975,Height=690,MinWidth=815,MinHeight=527,Title="Kadrift   /   Фонотека CC0",Content=ui,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Ink("#171120"),Foreground=Ink("#F0EBF8"),FontFamily=new FontFamily("Segoe UI"),FontSize=13,ShowInTaskbar=false,UseLayoutRounding=true};
-   window.Resources.MergedDictionaries.Add(edit.win.Resources);
+   window=new Window{Owner=edit.win.IsVisible?edit.win:null,Width=975,Height=690,MinWidth=815,MinHeight=527,Title="Kadrift   /   Фонотека CC0",Content=ui,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Ink("#171B25"),Foreground=Ink("#EDF2FD"),FontFamily=new FontFamily("Segoe UI"),FontSize=13,ShowInTaskbar=false,UseLayoutRounding=true};
+   DarkChrome(window);window.Resources.MergedDictionaries.Add(edit.win.Resources);
    try{if(File.Exists(FavoritesPath))foreach(var s in File.ReadAllLines(FavoritesPath))stars.Add(FavoriteId(s));}catch(Exception failureToLog){Diagnostics.Log(failureToLog);}
    var genres=Get<StackPanel>("Genres");
    foreach(string tag in new[]{"Все треки",fav,local}.Concat(catalog.Select(x=>x[4]).Distinct().OrderBy(x=>x))){
@@ -198,7 +198,7 @@ partial class Editor{
   void Highlight(){
    foreach(var tile in tiles){
     bool active=tile.Key==selected;
-    tile.Value.Background=Ink(active?"#402957":"#261D33");
+    tile.Value.Background=Ink(active?"#284561":"#252B36");
     toggles[tile.Key].Content=active&&Playing?"Ⅱ":active&&loading?"…":"▶";
    }
    Btn("PlaySong").Content=Playing?"Ⅱ":"▶";
@@ -240,7 +240,7 @@ partial class Editor{
     var count=new TextBlock{Text=catalog.Count(x=>In(entry.Key,x)).ToString(),Foreground=Ink("#B9B2E5"),VerticalAlignment=VerticalAlignment.Center};
     DockPanel.SetDock(count,Dock.Right);row.Children.Add(count);
     row.Children.Add(new TextBlock{Text=entry.Key});entry.Value.Content=row;
-    entry.Value.Background=Ink(entry.Key==category?"#593887":"#1D1628");
+    entry.Value.Background=Ink(entry.Key==category?"#2D5686":"#1E2530");
    }
   }
   void RefreshList(){
@@ -257,15 +257,15 @@ partial class Editor{
    if(list.Count==0)rows.Children.Add(new TextBlock{Text=category==fav?"Нажмите ☆ рядом с треком, чтобы добавить его в избранное.":"Нет совпадений. Смените категорию или фильтр длины.",Margin=new Thickness(12,30,8,2),Foreground=Ink("#A8ACBC"),TextWrapping=TextWrapping.Wrap});
    foreach(var song in list){
     var row=new DockPanel{Margin=new Thickness(7,0,7,0)};
-    var tile=tiles[song]=new Border{CornerRadius=new CornerRadius(5),Height=60,Margin=new Thickness(0,0,3,5),Child=row};
+    var tile=tiles[song]=new Border{CornerRadius=new CornerRadius(12),Height=60,Margin=new Thickness(0,0,3,5),Child=row};
     var left=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,9,0)};DockPanel.SetDock(left,Dock.Left);row.Children.Add(left);
     var star=new Button{Background=Brushes.Transparent,FontSize=18,Padding=new Thickness(4),ToolTip="Избранное"};StarStyle(song,star);star.Click+=(s,e)=>Favorite(song,star);left.Children.Add(star);
-    var play=toggles[song]=new Button{Width=33,Height=32,Padding=new Thickness(1),Background=Ink("#443459"),ToolTip="Прослушать полностью / пауза"};play.Click+=(s,e)=>Toggle(song);left.Children.Add(play);
+    var play=toggles[song]=new Button{Width=33,Height=32,Padding=new Thickness(1),Background=Ink("#364154"),ToolTip="Прослушать полностью / пауза"};play.Click+=(s,e)=>Toggle(song);left.Children.Add(play);
     var actions=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center};DockPanel.SetDock(actions,Dock.Right);row.Children.Add(actions);
     actions.Children.Add(new TextBlock{Text=song[4],Width=98,Foreground=Ink(colors[Array.IndexOf(catalog.Select(x=>x[4]).Distinct().ToArray(),song[4])%colors.Length]),FontSize=12,VerticalAlignment=VerticalAlignment.Center});
     actions.Children.Add(new TextBlock{Text=Duration(Sec(song)),FontFamily=new FontFamily("Consolas"),Width=53,VerticalAlignment=VerticalAlignment.Center});
     var page=new Button{Content="↗",FontSize=16,Background=Brushes.Transparent,ToolTip="Источник и лицензия   •   "+song[7]};page.Click+=(s,e)=>{try{Process.Start(new ProcessStartInfo(song[7]){UseShellExecute=true});}catch(Exception ex){Msg(ex.Message);}};actions.Children.Add(page);
-    var add=new Button{Content="＋  A2",Background=Ink("#58398B"),ToolTip="Добавить в проект вместо текущего фона"};add.Click+=(s,e)=>Add(song);actions.Children.Add(add);
+    var add=new Button{Content="＋  A2",Background=Ink("#1E69C3"),ToolTip="Добавить в проект вместо текущего фона"};add.Click+=(s,e)=>Add(song);actions.Children.Add(add);
     var title=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Cursor=Cursors.Hand,ToolTip=song[0]+"   •   "+song[1]+"   •   CC0"};
     title.Children.Add(new TextBlock{Text=song[0],FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=14});
     title.Children.Add(new TextBlock{Text=song[1],Foreground=Ink("#ABAFBD"),FontSize=12,Margin=new Thickness(0,2,0,0),TextTrimming=TextTrimming.CharacterEllipsis});title.MouseLeftButtonDown+=(s,e)=>Toggle(song);row.Children.Add(title);

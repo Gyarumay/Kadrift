@@ -47,7 +47,7 @@ partial class Editor{
   }
   Click("OpenStart",()=>Open(null));
   Click("BinOnly",()=>Choose(false,true));
-  Click("Big",()=>{big=!big;PaneSize();});
+  Click("Big",()=>{LeaveFocusView();big=!big;PaneSize();});
   Click("Contain",()=>{if(loaded!=null){Stop();Change();current.opt[0]=0;current.fit=true;Sync();Decode(false);}});
   Click("Cover",()=>{if(loaded!=null){Stop();Change();current.fit=false;Sync();Decode(false);}});
   Click("JoinTab",()=>OpenJoin(JoinIndex));
@@ -87,13 +87,15 @@ partial class Editor{
   p.kind=k;if(p.files.Count==0&&projectPath==null)clean=State();Refresh();if(loaded!=null)Decode(false);
  }
  void PaneSize(){
+  RememberMonitor();
   var cols=W<Grid>("Workspace").ColumnDefinitions;
-  W<DockPanel>("SourcePane").Visibility=W<GridSplitter>("SourceSplit").Visibility=big?Visibility.Collapsed:Visibility.Visible;
+  ShowPane("Source",!big);
   cols[2].MinWidth=big?0:W<Grid>("Workspace").ActualWidth<1160?260:280;cols[2].Width=big?new GridLength(0):new GridLength(p.kind==0?1.55:p.kind==1?.76:1,GridUnitType.Star);
   cols[3].Width=new GridLength(big?0:5);cols[4].Width=new GridLength(1,GridUnitType.Star);
   Shade("SourceSwitch",!big);B("Big").Content=big?"↙":"↗";
  }
  void StudioHeader(){
+  if(p.files.Count==0)LeaveFocusView();
   if(lastKind!=p.kind){lastKind=p.kind;PaneSize();}
   W<Border>("Welcome").Visibility=p.files.Count==0?Visibility.Visible:Visibility.Collapsed;
   W<Grid>("Pages").Visibility=p.files.Count==0?Visibility.Hidden:Visibility.Visible;
@@ -126,7 +128,7 @@ partial class Editor{
    Text("Seconds",c.seconds.ToString("0.00")+" с");
    Text("Actual",c.transition==""?"Мгновенная смена кадра":Math.Round(p.Overlap(i)*FPS)+" кадр.   ·   "+p.Overlap(i).ToString("0.00")+" с на стыке");
    var children=W<System.Windows.Controls.Primitives.UniformGrid>("Presets").Children;
-   for(int n=0;n<children.Count;n++)((Button)children[n]).Background=Ink(c.transition==transitions[n]?"#7441BA":"#30273D");
+   for(int n=0;n<children.Count;n++)((Button)children[n]).Background=Ink(c.transition==transitions[n]?"#7441BA":"#253959");
   }finally{joinLock=false;}
  }
  void SetJoin(int n,bool all){
@@ -139,7 +141,7 @@ partial class Editor{
  void JoinBadge(int i,double x,double width){
   if(width<15)return;
   double d=p.Overlap(i),size=Math.Min(width,Math.Max(22,d*scale));
-  var b=new Button{Content=d==0?"＋":size>108?"◈  "+titles[Array.IndexOf(transitions,p.clips[i].transition)]:"◈",Background=Ink(d==0?"#211933":"#855627"),Foreground=Brushes.White,Style=(Style)win.FindResource(typeof(Button)),Width=size,Height=Math.Min(17,Math.Max(13,rowH*.4)),Padding=new Thickness(0),Margin=new Thickness(0),FontSize=11,ToolTip="Стык "+i+" → "+(i+1)+"    "+titles[Array.IndexOf(transitions,p.clips[i].transition)]+"   "+(d>0?F(d)+" с":"")};
+  var b=new Button{Content=d==0?"＋":size>108?"◈  "+titles[Array.IndexOf(transitions,p.clips[i].transition)]:"◈",Background=Ink(d==0?"#202836":"#855627"),Foreground=Brushes.White,Style=(Style)win.FindResource(typeof(Button)),Width=size,Height=Math.Min(17,Math.Max(13,rowH*.4)),Padding=new Thickness(0),Margin=new Thickness(0),FontSize=11,ToolTip="Стык "+i+" → "+(i+1)+"    "+titles[Array.IndexOf(transitions,p.clips[i].transition)]+"   "+(d>0?F(d)+" с":"")};
   b.Click+=(s,e)=>OpenJoin(i);Put(lane,b,x+(d==0?-size/2:0),vY+2);
  }
  string MediaInput(string file,double start,double len){
@@ -344,9 +346,9 @@ partial class Editor{
  void LayerTimeline(double width){
   for(int n=0;n<p.rows;n++){
    int track=p.rows-1-n;var labels=W<Canvas>("Labels");double y=25+n*rowH;
-   Block(lane,0,y,width,rowH-2,"#181320");
-   Block(labels,8,y+rowH/2-10,25,20,"#794169");
-   Label(labels,"V"+(track+2),14,y+rowH/2-8,"#FFFFFF",25);Label(labels,"Вставки",41,y+rowH/2-8,"#C9BDD8",70);
+   Block(lane,0,y,width,rowH-2,"#191D26");
+   Block(labels,8,y+rowH/2-10,25,20,"#604681");
+   Label(labels,"V"+(track+2),14,y+rowH/2-8,"#FFFFFF",25);Label(labels,"Вставки",41,y+rowH/2-8,"#C0C9D8",70);
 
   }
   foreach(var item in p.layers){
@@ -794,14 +796,10 @@ partial class Editor{
  System.Windows.Shapes.Path head;
  Pose dragging;
  double topScale;
- void Shade(string name,bool on){
-  Button b=B(name);b.Background=Ink(on?"#513375":"#2B2238");b.Foreground=Ink(on?"#E0C8FF":"#C6BAD3");
- }
- void Underline(string name,bool on){
-  Button b=B(name);b.Background=Ink(on?"#37234F":"#221B2F");b.Foreground=Ink(on?"#E3CBFF":"#CCBFD9");
-  b.BorderBrush=Ink(on?"#B77AFF":"#221B2F");
- }
+ void Shade(string name,bool on){SurfaceButton(name,on,false);}
+ void Underline(string name,bool on){SurfaceButton(name,on,true);}
  void Fold(bool left,bool visible){
+  RememberMonitor();
   int i=left?0:6;var cols=W<Grid>("Workspace").ColumnDefinitions;
   var col=cols[i];string id=left?"Pool":"Inspector";
   if(!visible&&col.ActualWidth>0&&W<Grid>("Workspace").ActualWidth>=1160){if(left)poolWidth=col.ActualWidth;else inspectWidth=col.ActualWidth;}
@@ -810,7 +808,7 @@ partial class Editor{
   col.MinWidth=visible?(left?175:245):0;
   col.Width=new GridLength(visible?Math.Min(limit,left?poolWidth:inspectWidth):0);
   cols[left?1:5].Width=new GridLength(visible?4:0);
-  W<DockPanel>(id+"Pane").Visibility=W<GridSplitter>(id+"Split").Visibility=visible?Visibility.Visible:Visibility.Collapsed;
+  ShowPane(id,visible);
   if(left)pool=visible;else inspector=visible;Shade(id+"Switch",visible);
  }
  bool wideCurve;
@@ -827,7 +825,8 @@ partial class Editor{
   DrawGraph();
  }
  void WorkspaceMode(string name){
-  page=name;
+  LeaveFocusView();page=name;
+  W<Border>("Ambient").Visibility=W<Border>("SourceGlow").Visibility=name=="Color"?Visibility.Hidden:Visibility.Visible;
   foreach(string item in pages)Underline("Page"+item,item==name);
   Fold(true,name=="Edit"||name=="Sound");Fold(false,true);
   big=name=="Color"||name=="Sound";PaneSize();
@@ -840,7 +839,7 @@ partial class Editor{
   }
  }
  void ValueDrag(TextBlock label,Slider slider){
-  label.Foreground=Ink("#DBAFFF");label.Cursor=Cursors.SizeWE;label.ToolTip="Тяните влево или вправо   •   Shift для точной настройки";
+  label.Foreground=Ink("#B9DBFF");label.Cursor=Cursors.SizeWE;label.ToolTip="Тяните влево или вправо   •   Shift для точной настройки";
   double x=0,original=0;
   label.MouseLeftButtonDown+=(s,e)=>{Stop();Change();original=slider.Value;x=e.GetPosition(win).X;label.CaptureMouse();e.Handled=true;};
   label.MouseMove+=(s,e)=>{
@@ -898,8 +897,8 @@ partial class Editor{
   }};
   input.LostKeyboardFocus+=(s,e)=>exit();
   foreach(string name in pages)Click("Page"+name,()=>WorkspaceMode(name));
-  Click("PoolSwitch",()=>Fold(true,!pool));Click("InspectorSwitch",()=>Fold(false,!inspector));
-  Click("SourceSwitch",()=>{big=!big;PaneSize();});
+  Click("PoolSwitch",()=>{LeaveFocusView();Fold(true,!pool);});Click("InspectorSwitch",()=>{LeaveFocusView();Fold(false,!inspector);});
+  Click("SourceSwitch",()=>{LeaveFocusView();big=!big;PaneSize();});
   Click("DockReset",()=>{poolWidth=218;inspectWidth=310;WorkspaceMode("Edit");});
   Click("ZoomIn",()=>W<Slider>("Zoom").Value*=1.5);
   Click("ZoomOut",()=>W<Slider>("Zoom").Value/=1.5);
@@ -947,7 +946,8 @@ partial class Editor{
    if(fileFilter!=0&&fileFilter!=type||Name(file).IndexOf(term,StringComparison.OrdinalIgnoreCase)<0)continue;
    count++;var panel=new DockPanel();
    string desc=type==3?"Аудио":type==2?"Фото":"Видео";
-   var thumb=new Grid{Width=compact?48:double.NaN,Height=compact?40:89,Background=Ink("#100D17"),ClipToBounds=true};
+   var thumb=new Grid{Width=compact?48:double.NaN,Height=compact?40:89,Background=Ink("#121722"),ClipToBounds=true};
+   thumb.SizeChanged+=(s,e)=>thumb.Clip=new RectangleGeometry(new Rect(0,0,thumb.ActualWidth,thumb.ActualHeight),6,6);
    if(a.pic!=null)thumb.Children.Add(new Image{Source=a.pic,Stretch=Stretch.UniformToFill});
    else thumb.Children.Add(new TextBlock{Text="♫",FontSize=21,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,Foreground=Ink("#63D7B5")});
    DockPanel.SetDock(thumb,compact?Dock.Left:Dock.Top);panel.Children.Add(thumb);
@@ -962,9 +962,9 @@ partial class Editor{
    }
    var row=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(7,3,0,3)};
    row.Children.Add(new TextBlock{Text=Name(file),TextTrimming=TextTrimming.CharacterEllipsis,FontWeight=FontWeights.SemiBold});
-   row.Children.Add(new TextBlock{Text=Short(a.duration),TextTrimming=TextTrimming.CharacterEllipsis,FontFamily=new FontFamily("Consolas"),Foreground=Ink("#BBA9D3"),Margin=new Thickness(0,3,0,0),FontSize=11});
+   row.Children.Add(new TextBlock{Text=Short(a.duration),TextTrimming=TextTrimming.CharacterEllipsis,FontFamily=new FontFamily("Consolas"),Foreground=Ink("#B5C9E2"),Margin=new Thickness(0,3,0,0),FontSize=11});
    panel.Children.Add(row);
-   var item=new Border{Child=panel,Tag=file,Background=Ink(file==loaded?"#463062":"#282133"),BorderThickness=new Thickness(2,0,0,0),BorderBrush=Ink(type==3?"#57CBAD":type==2?"#B593E9":"#A469FF"),CornerRadius=new CornerRadius(2),Padding=new Thickness(3,5,0,5),Margin=new Thickness(0,0,0,4),Cursor=Cursors.Hand,ToolTip=desc+"   "+(a.w>0?a.w+" × "+a.h+"\n":"")+file};
+   var item=new Border{Child=panel,Tag=file,Background=Ink(file==loaded?"#5C3369A8":"#0FFFFFFF"),BorderThickness=new Thickness(0),BorderBrush=Ink(type==3?"#57CBAD":type==2?"#B593E9":"#6597DB"),CornerRadius=new CornerRadius(11),Padding=new Thickness(6,5,3,5),Margin=new Thickness(0,0,0,5),Cursor=Cursors.Hand,ToolTip=desc+"   "+(a.w>0?a.w+" × "+a.h+"\n":"")+file};
    item.ContextMenu=MediaMenu(()=>ReplaceMedia(file),()=>RemoveMedia(file));
    var actions=new System.Windows.Controls.Primitives.UniformGrid{Columns=2,Margin=new Thickness(0,3,0,0)};
    var swap=new Button{Content="Заменить",Style=style,FontSize=11,Padding=new Thickness(2,2,2,2),ToolTip="Заменить во всём проекте"};
@@ -999,7 +999,7 @@ partial class Editor{
    if(i==7)Section(panel,"Звук   /   %","#C5A4FF");
    var row=new DockPanel{Height=28};
    row.Children.Add(new TextBlock{Text=names[i],Width=73,VerticalAlignment=VerticalAlignment.Center,FontSize=12});
-   var v=values[i]=new TextBlock{Width=45,TextAlignment=TextAlignment.Center,Background=Ink("#100B19"),VerticalAlignment=VerticalAlignment.Center,FontFamily=new FontFamily("Consolas"),Padding=new Thickness(2,3,2,3)};
+   var v=values[i]=new TextBlock{Width=45,TextAlignment=TextAlignment.Center,Background=Ink("#590A0E16"),VerticalAlignment=VerticalAlignment.Center,FontFamily=new FontFamily("Consolas"),Padding=new Thickness(2,3,2,3)};
    DockPanel.SetDock(v,Dock.Right);row.Children.Add(v);
    bool z=i==1||i==4;
    var sl=sliders[i]=new Slider{Minimum=z?100:0,Maximum=z?1200:i==0?80:100,IsMoveToPointEnabled=true,IsSnapToTickEnabled=true,TickFrequency=1,Margin=new Thickness(0,0,6,0)};
@@ -1024,8 +1024,9 @@ partial class Editor{
   updating=false;UpdateFx();MotionUI();WordsUI();Layout();Header();
  }
  void Refresh(){
+  if(loaded==null)AmbientPreview(null);
   updating=true;W<Slider>("Scrub").Maximum=loaded==null?1:SourceLimit();updating=false;
-  foreach(var item in W<StackPanel>("Bin").Children.OfType<Border>())item.Background=Ink((string)item.Tag==loaded?"#463062":"#282133");
+  foreach(var item in W<StackPanel>("Bin").Children.OfType<Border>())item.Background=Ink((string)item.Tag==loaded?"#5C3369A8":"#0FFFFFFF");
   Text("Meta",loaded==null?"":assets[loaded].w+" × "+assets[loaded].h);
   Text("Target",loaded==null?"Параметры кадра":(p.clips.Contains(current)?"Клип "+(p.sel+1)+"   /   ":"Источник   /   ")+Name(loaded));
   B("Track").Content=p.music==null?"＋  Фоновый трек":"♫   "+(Name(p.music).Length>21?Name(p.music).Substring(0,19)+"…":Name(p.music));
@@ -1055,7 +1056,7 @@ partial class Editor{
  void Panel(string name){
   if(!inspector)Fold(false,true);
   foreach(string tab in new[]{"Frame","Type","Audio","Fx","Join"}){
-   W<StackPanel>(tab+"Panel").Visibility=tab==name?Visibility.Visible:Visibility.Collapsed;
+   ShowSection(tab,tab==name);
    Underline(tab+"Tab",tab==name);
   }
   W<ScrollViewer>("Inspect").ScrollToHome();Keyboard.ClearFocus();if(name=="Frame")DrawGraph();
@@ -1077,7 +1078,7 @@ partial class Editor{
  }
  void Switch(string id,string label,Func<bool> get,Action<bool> set,bool visual=false){
   Click(id,()=>{Stop();Change();set(!get());UpdateFx();Header();if(id=="MuteVoice"||id=="MuteMusic")Timeline();if(visual&&loaded!=null)Decode(false);});
-  refreshFx.Add(()=>{B(id).Content=label+(get()?"  ✓":"");B(id).Background=Ink(get()?"#375D62":"#322940");});
+  refreshFx.Add(()=>{B(id).Content=label+(get()?"  ✓":"");B(id).Background=Ink(get()?"#375D62":"#1CFFFFFF");});
  }
  MixKey Levels(){return LevelsAt(Now());}
  MixKey LevelsAt(double t){
@@ -1126,20 +1127,23 @@ partial class Editor{
   layer.MouseMove+=(s,e)=>{if(!layer.IsMouseCaptured)return;var d=e.GetPosition(layer)-first;current.cx=Clamp(x+d.X*100/layer.ActualWidth,0,100);current.cy=Clamp(y+d.Y*100/layer.ActualHeight,0,100);Layout();Header();};
   layer.MouseLeftButtonUp+=(s,e)=>layer.ReleaseMouseCapture();
  }
- void Help(){MessageBox.Show(win,"Перетащите файлы в окно. Видео и фото встанут подряд на V1.\nT — переходы, F3 — большой просмотр. F5–F8 — рабочие пространства.\nV — выделение, B — лезвие, N — привязка, M — маркер. Выберите формат сверху.\nОдин щелчок в медиатеке открывает исходник, два — добавляют его.\n\nI / O     Начало и конец диапазона\nEnter     Добавить диапазон\nJ     Просмотр исходника\nПробел     Просмотр монтажа\n← / →     Шаг на кадр\nCtrl+B     Разрезать в позиции курсора\nCtrl+D     Дублировать\nDelete     Удалить фрагмент\nCtrl+Z / Y     Отмена и повтор\nCtrl+S / Ctrl+Shift+S     Сохранить / Сохранить как\nCtrl+O / N / E     Открыть / Создать / Экспорт\n\nF2 — высота таймлайна, Ctrl+L — вставка поверх, Insert — врезка I/O.\nТяните за края для подрезки. Перетаскивайте клипы на V1 для перестановки.\nВедите по линейке для просмотра. Колесо меняет масштаб.\n1 / 2     Выбор рамки, S — показать только выбранную.\nShift + протяжка выделяет модель. ПКМ переключает рамки. Тяните за угол или вращайте колесо.\nF     Ключ цвета. Перетащите ромб, чтобы изменить время.\nG     Ключ громкости. Настройте A1 и A2 в дБ на вкладке «Звук».\nK     Ключ движения. Смените время и переместите рамку. Ромб можно тянуть.\nТекст можно перетащить в окне результата. Esc завершает ввод.\nПроект хранит ссылки на оригиналы. Не перемещайте их.","Kadrift   /   Справка");}
+ void Help(){MessageBox.Show(win,"Ctrl+K — поиск команд. F4 — режим фокуса.\nПеретащите файлы в окно. Видео и фото встанут подряд на V1.\nT — переходы, F3 — большой просмотр. F5–F8 — рабочие пространства.\nV — выделение, B — лезвие, N — привязка, M — маркер. Выберите формат сверху.\nОдин щелчок в медиатеке открывает исходник, два — добавляют его.\n\nI / O     Начало и конец диапазона\nEnter     Добавить диапазон\nJ     Просмотр исходника\nПробел     Просмотр монтажа\n← / →     Шаг на кадр\nCtrl+B     Разрезать в позиции курсора\nX     Отметить клип как отдельный Shorts\nCtrl+Shift+E     Экспорт отмеченных Shorts\nCtrl+D     Дублировать\nDelete     Удалить фрагмент\nCtrl+Z / Y     Отмена и повтор\nCtrl+S / Ctrl+Shift+S     Сохранить / Сохранить как\nCtrl+O / N / E     Открыть / Создать / Экспорт\n\nF2 — высота таймлайна, Ctrl+L — вставка поверх, Insert — врезка I/O.\nТяните за края для подрезки. Перетаскивайте клипы на V1 для перестановки.\nВедите по линейке для просмотра. Колесо меняет масштаб.\n1 / 2     Выбор рамки, S — показать только выбранную.\nShift + протяжка выделяет модель. ПКМ переключает рамки. Тяните за угол или вращайте колесо.\nF     Ключ цвета. Перетащите ромб, чтобы изменить время.\nG     Ключ громкости. Настройте A1 и A2 в дБ на вкладке «Звук».\nK     Ключ движения. Смените время и переместите рамку. Ромб можно тянуть.\nТекст можно перетащить в окне результата. Esc завершает ввод.\nПроект хранит ссылки на оригиналы. Не перемещайте их.","Kadrift   /   Справка");}
  void Keys(object sender,KeyEventArgs e){
+  if(CommandKeys(e))return;
   if(busy)return;
+  if(e.Key==Key.Escape&&focusedView&&!(Keyboard.FocusedElement is TextBox)){LeaveFocusView();e.Handled=true;return;}
   if(e.Key==Key.Escape&&blade&&!(Keyboard.FocusedElement is TextBox)){ToggleTool(false);e.Handled=true;return;}
   if(e.Key==Key.Escape&&(polygon||pickColor)){FinishShape();return;}
   if(Keyboard.FocusedElement is TextBox){if(e.Key==Key.Escape){Keyboard.ClearFocus();e.Handled=true;}return;}
   bool ctrl=(Keyboard.Modifiers&ModifierKeys.Control)!=0;string id=null;
   if(ctrl)switch(e.Key){
-   case Key.L:id="Layer";break;case Key.Z:id="Undo";break;case Key.Y:id="Redo";break;case Key.B:id="Cut";break;case Key.D:id="Copy";break;
+   case Key.K:id="Commands";break;case Key.L:id="Layer";break;case Key.Z:id="Undo";break;case Key.Y:id="Redo";break;case Key.B:id="Cut";break;case Key.D:id="Copy";break;
    case Key.S:Save((Keyboard.Modifiers&ModifierKeys.Shift)!=0);e.Handled=true;return;
-   case Key.O:id="Open";break;case Key.N:id="New";break;case Key.E:id="Export";break;case Key.I:id="Import";break;
+   case Key.O:id="Open";break;case Key.N:id="New";break;case Key.E:id=(Keyboard.Modifiers&ModifierKeys.Shift)!=0?"ShortFiles":"Export";break;case Key.I:id="Import";break;
   }else switch(e.Key){
+   case Key.X:ToggleShort(current);e.Handled=true;return;
    case Key.V:id="Pointer";break;case Key.B:id="Blade";break;case Key.M:id="AddMark";break;case Key.N:id="Magnet";break;
-   case Key.F5:id="PageEdit";break;case Key.F6:id="PageMotion";break;case Key.F7:id="PageColor";break;case Key.F8:id="PageSound";break;
+   case Key.F4:id="FocusView";break;case Key.F5:id="PageEdit";break;case Key.F6:id="PageMotion";break;case Key.F7:id="PageColor";break;case Key.F8:id="PageSound";break;
    case Key.T:id="JoinTab";break;case Key.F3:id="Big";break;case Key.Insert:id="Ripple";break;case Key.F2:id="Expand";break;case Key.F:id="ColorKey";break;case Key.G:id="MixPoint";break;case Key.K:id="Key";break;case Key.D1:id="Game";break;case Key.D2:id="Model";break;case Key.S:id="Isolate";break;
    case Key.Space:id="Play";break;case Key.J:id="SrcPlay";break;case Key.I:id="In";break;case Key.O:id="Out";break;
    case Key.Enter:id="Add";break;case Key.Delete:id="Delete";break;case Key.Left:id="Prev";break;case Key.Right:id="Next";break;case Key.Home:id="Home";break;case Key.F1:id="Help";break;
@@ -1151,7 +1155,7 @@ partial class Editor{
   lane=W<Canvas>("Lane");scroll=W<ScrollViewer>("Scroll");
 
   source=Video("Original");upper=Video("Top");lower=Video("Bottom");
-  MixerSetup();Extras();
+  GlassUI();MixerSetup();Extras();
   Controls();DragFrames();TimelineEvents();Effects();StudioSetup();DeskSetup();
   W<Slider>("Scrub").ValueChanged+=(s,e)=>{if(updating||loaded==null)return;Stop();srcMode=true;Load(current,e.NewValue);Clock();};
   W<Slider>("Zoom").ValueChanged+=(s,e)=>Timeline();
@@ -1171,10 +1175,10 @@ partial class Editor{
   win.Drop+=(s,e)=>{var files=e.Data.GetData(DataFormats.FileDrop) as string[];if(files==null)return;if(files.Length==1&&IsProject(files[0]))Open(files[0]);else Import(files,false);};
   win.PreviewKeyDown+=Keys;
   win.Closing+=(s,e)=>{if(busy||!Confirm()){e.Cancel=true;return;}timer.Stop();CancelLayers();CancelDecoder();Silence();};
-  clean=State();Bin();Refresh();Info("Ctrl+I   Импорт     •     F5–F8   Рабочие пространства     •     Пробел   Воспроизведение     •     Ctrl+B   Разрезать");
+  clean=State();Bin();Refresh();Info("Ctrl+K   Команды     •     F4   Фокус     •     Пробел   Воспроизведение     •     Ctrl+B   Разрезать");
   timer.Interval=TimeSpan.FromMilliseconds(12);timer.Tick+=(s,e)=>Tick();
  }
-#if TEST
+#if TEST || SMOKE
  void Snapshot(string file,int w,int h){
   var g=(Grid)win.Content;
   g.RowDefinitions[3].MaxHeight=Math.Max(210,h-408);
@@ -1184,6 +1188,8 @@ partial class Editor{
   }
   var img=new RenderTargetBitmap(w,h,96,96,PixelFormats.Pbgra32);img.Render(g);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(img));using(var f=File.Create(file))png.Save(f);
  }
+#endif
+#if TEST
  void Test(string folder){
   if(!IsProject("Old.FRAMECUT")||!IsProject("New.KADRIFT")||IsProject("Movie.mp4")||IsLegacy("Movie.kadrift"))throw new Exception("projects");
   if(win.FindName("Square")!=null||win.FindName("StartSquare")!=null)throw new Exception("old control");

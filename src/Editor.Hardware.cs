@@ -64,8 +64,11 @@ partial class Editor {
  }
  ComboBox EncoderPicker(Panel panel){
   var c=Choices(panel,EncoderNames,Math.Max(0,Math.Min(4,ReadSetting("encoder",0))));
-  var label=new TextBlock{TextWrapping=TextWrapping.Wrap};panel.Children.Add(label);
-  Command(panel,"Проверить",()=>ShowHardware(label,true));ShowHardware(label,false);return c;
+  var line=new DockPanel{Margin=new Thickness(0,0,0,4)};
+  var label=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=Brushes.LightSteelBlue,Margin=new Thickness(4),VerticalAlignment=VerticalAlignment.Center};
+  var check=Command(line,"Проверить",()=>ShowHardware(label,true));DockPanel.SetDock(check,Dock.Right);
+  check.Margin=new Thickness(2);line.Children.Add(label);panel.Children.Add(line);
+  ShowHardware(label,false);return c;
  }
  static int PickEncoder(int id,int[] available){
   return id==0?available.DefaultIfEmpty(1).First():available.Contains(id)?id:1;

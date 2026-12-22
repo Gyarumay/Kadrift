@@ -171,10 +171,12 @@ partial class Editor{
    var outline=new R{Width=r.Width*sw,Height=r.Height*sh,StrokeThickness=selected?2:1,Stroke=color};
    if(!selected)outline.StrokeDashArray=new DoubleCollection{6,3};
    Put(overlay,outline,r.X*sw,r.Y*sh);
-   Put(overlay,new TextBlock{Text=face?" 2  Модель ":" 1  Кадр ",Foreground=Brushes.Black,FontSize=11,FontWeight=FontWeights.SemiBold,Background=color},r.X*sw+4,r.Y*sh+4);
+   var marker=new Border{Background=Ink("#DA101522"),CornerRadius=new CornerRadius(6),Padding=new Thickness(6,2,6,2),IsHitTestVisible=false,
+    Child=new TextBlock{Text=face?"2  Модель":"1  Кадр",Foreground=color,FontSize=11,FontWeight=FontWeights.SemiBold}};
+   Put(overlay,marker,r.X*sw+6,r.Y*sh+6);
    if(selected)foreach(double dx in new[]{r.Left,r.Right})foreach(double dy in new[]{r.Top,r.Bottom}){
     var knob=Block(overlay,Clamp(dx*sw-5,0,Math.Max(0,sw-10)),Clamp(dy*sh-5,0,Math.Max(0,sh-10)),10,10,"#FFFFFF");
-    knob.Stroke=Ink("#291441");knob.StrokeThickness=1;
+    knob.RadiusX=knob.RadiusY=5;knob.Stroke=Ink("#121D32");knob.StrokeThickness=1;
    }
   }
   MarkShape(overlay,sw,sh);ApplyMatte();Caption(W<Canvas>("Words"),current,w,Now(),false);
